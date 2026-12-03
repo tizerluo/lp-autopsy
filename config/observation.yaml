@@ -1,0 +1,31 @@
+# Independent paper observation process; the main runner never loads this file.
+since: "2026-11-04T11:10:00Z"  # observation start UTC
+history_path: ../m4/onchain_universe/discovery_history.jsonl
+top_n: 20
+min_streak: 12
+drop_streak: 12
+min_valid_samples: 20
+max_pools_per_chain: 6
+max_pools_total: 12
+scales: {usd90: 90, usd1000: 1000}
+narrow_half_widths: {ultra: 0.0005, ultra01: 0.0001}  # narrow observation half-widths
+poll_seconds: 60
+state_seconds: 300
+risk_seconds: 3600
+lag_seconds: 60
+journal_checkpoint_seconds: 900
+# Known public-RPC lookback; BSC publicnode pruned replicas silently return [] past ~12k blocks (measured 2026-12-02).
+public_history_blocks: {robinhood: 2000, bsc: 5000}
+hyper_backfill_enabled: true  # optional HyperRPC historical log backfill
+hyper_backfill_retry_seconds: 3600
+# Prevent narrow-range self-dilution on thin pools ; future since keeps historical replay unchanged.
+max_liq_share: 0.05
+liq_share_cap_since: "2026-12-02T16:30:00Z"
+# Isolated meme observation track ; future since keeps historical scans unchanged.
+meme_since: "2026-12-02T17:00:00Z"
+max_meme_pools_per_chain: 3
+max_meme_pools_total: 6
+# Q1: Uniswap v4 (Robinhood) & PancakeSwap Infinity CL (BSC) isolated paper observation track .
+v4_since: "2026-12-02T17:40:00Z"
+max_v4_pools_per_chain: 3
+max_v4_pools_total: 6

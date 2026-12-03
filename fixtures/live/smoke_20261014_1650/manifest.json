@@ -1,0 +1,23 @@
+{
+ "first_full_block": {
+  "bsc:0x8768c8969e177575e37435b8295afa2dfb231c86": 127661595,
+  "bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6": 127661604,
+  "bsc:0x47bc06722295ac316a569eef87ac32faa455f441": 127661614,
+  "bsc:0x36696169c63e42cd08ce11f5deebbcebae652050": 127661620,
+  "robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313": 88667162,
+  "robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49": 88667426,
+  "robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09": 88667702,
+  "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e": 88667971,
+  "robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7": 88668241,
+  "robinhood:0x62ab521f71431f78ac374cdbadc6cda3c8916b6c": 88668511,
+  "robinhood:0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a": 88668677,
+  "robinhood:0xc61284332117c3fb23a2a56cceffd07f7af60029": 88668833
+ },
+ "last_checkpoint_block": {
+  "bsc": 127661890,
+  "robinhood": 88670706
+ },
+ "hours": 0.03,
+ "interval_s": 20.0,
+ "note": "logs cover (first_full_block, last_checkpoint_block]; timestamps of events must be interpolated from checkpoints (block, ts) pairs"
+}

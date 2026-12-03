@@ -1,0 +1,690 @@
+{
+ "generated_at": 1792707264,
+ "generated_iso": "2026-10-22T22:14:24Z",
+ "paper_mode": true,
+ "engine": {
+  "ts": 1792707174,
+  "iso": "2026-10-22T22:12:54Z",
+  "start_ts": 1792048618,
+  "week_start": "2026-10-19T00:00:00Z",
+  "events_applied": 1865814,
+  "halted": false
+ },
+ "slots": {
+  "main": {
+   "class": "stock",
+   "active_pool": "bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6",
+   "pair": "FXIon/WBNB",
+   "tick": -31122,
+   "scales": {
+    "k1000": {
+     "equity": 1011.8303092004977,
+     "slot_equity": 983.7633928440578,
+     "wtd_net_pct": -0.5118288915012735,
+     "wtd_fee_pct": 2.6791996449061566,
+     "wtd_cost_pct": 0.9381609956168104,
+     "wtd_hodl_pct": -1.698464546697205,
+     "wtd_net_usd": -5.148993125781499,
+     "wtd_fees_usd": 26.95271951873336,
+     "wtd_costs_usd": 9.437889492987452
+    },
+    "dust": {
+     "equity": 90.82011493032675,
+     "slot_equity": null,
+     "wtd_net_pct": -1.0870436987229628,
+     "wtd_fee_pct": 2.702461168615737,
+     "wtd_cost_pct": 1.5319639927382163,
+     "wtd_hodl_pct": -1.7018218171747306,
+     "wtd_net_usd": -0.9822667113765859,
+     "wtd_fees_usd": 2.4419787795445598,
+     "wtd_costs_usd": 1.3843024294810937
+    }
+   },
+   "kill_level": "none",
+   "kill_levels": {
+    "bsc:0x8768c8969e177575e37435b8295afa2dfb231c86": "exit_slot",
+    "bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6": "none",
+    "bsc:0x47bc06722295ac316a569eef87ac32faa455f441": "none"
+   },
+   "book_state": "open",
+   "position": {
+    "tick_lower": -31400,
+    "tick_upper": -30950,
+    "liquidity": 278870424339899851204,
+    "price_lower": 0.04328959338165447,
+    "price_upper": 0.04528201884346515
+   },
+   "in_range": true,
+   "last_decision": {
+    "ts": 1792627200,
+    "key": [
+     "main",
+     "bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6",
+     "primary",
+     "k1000"
+    ],
+    "kill_level": "none",
+    "action": "remint",
+    "reason": "out of range: remint",
+    "sigma": 0.017493474596450946,
+    "half_width": 0.02275388364237796,
+    "tick_lower": -31400,
+    "tick_upper": -30950,
+    "outcome": "remint"
+   }
+  },
+  "satellite": {
+   "class": "meme",
+   "active_pool": "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e",
+   "pair": "WETH/HMM",
+   "tick": 127785,
+   "scales": {
+    "k1000": {
+     "equity": 1073.5821712573706,
+     "slot_equity": 926.605663403629,
+     "wtd_net_pct": -5.03898371953243,
+     "wtd_fee_pct": 8.355319945293036,
+     "wtd_cost_pct": 6.695254547413194,
+     "wtd_hodl_pct": -6.001882065989003,
+     "wtd_net_usd": -50.19629534847749,
+     "wtd_fees_usd": 83.23228076312796,
+     "wtd_costs_usd": 66.6953880784466
+    },
+    "dust": {
+     "equity": 53.83280999833161,
+     "slot_equity": null,
+     "wtd_net_pct": -5.985910897323969,
+     "wtd_fee_pct": 8.8865349152241,
+     "wtd_cost_pct": 7.9715352524227345,
+     "wtd_hodl_pct": -5.159008612525307,
+     "wtd_net_usd": -2.9708673891117066,
+     "wtd_fees_usd": 4.410476072011765,
+     "wtd_costs_usd": 3.956352596755888
+    }
+   },
+   "kill_level": "no_remint",
+   "kill_levels": {
+    "robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313": "no_remint",
+    "robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49": "no_remint",
+    "robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09": "no_remint",
+    "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e": "no_remint",
+    "robinhood:0x588b0785f50063260003b7790c42f1ef74902746": "no_remint",
+    "robinhood:0xd29893ffac8b29ec4db2cfe0cdb3fe1377c028ff": "no_remint",
+    "bsc:0x28b12792f9d81bd529bc5572434e861c9edbbbc2": "no_remint",
+    "bsc:0x3098d7a051045000d68ec0360753a40c8cabea31": "no_remint",
+    "robinhood:0xd64fbda67e1015df43fa5e49f02ca844729e5f94": "no_remint",
+    "robinhood:0xb09fa4f04032b9d9e690ac4a1d29523b5f9a72dc": "no_remint",
+    "robinhood:0xed50bdeea8adc232f159486192a4157281d722ff": "no_remint",
+    "bsc:0x07f071aa224e2fc2cf03ca2e6558ec6181d66a90": "exit_slot",
+    "robinhood:0x237609918f330add285b8bc5f8f2922283d1c4c5": "no_remint"
+   },
+   "book_state": "open",
+   "position": {
+    "tick_lower": 126000,
+    "tick_upper": 129000,
+    "liquidity": 1690424382323280924209,
+    "price_lower": 296371.80468802614,
+    "price_upper": 400054.0904189814
+   },
+   "in_range": true,
+   "last_decision": {
+    "ts": 1792627200,
+    "key": [
+     "satellite",
+     "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e",
+     "primary",
+     "k1000"
+    ],
+    "kill_level": "none",
+    "action": "hold",
+    "reason": "lazy hold: |tick-centre|=83 <= 1.0*1500",
+    "sigma": 0.1406661691979766,
+    "half_width": 0.16182552958498908,
+    "tick_lower": 126000,
+    "tick_upper": 129000
+   }
+  },
+  "stock": {
+   "class": "stock",
+   "active_pool": "robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7",
+   "pair": "GOOGL/USDG",
+   "tick": -218483,
+   "scales": {
+    "k1000": {
+     "equity": 478.49953502009845,
+     "slot_equity": 499.3963326191985,
+     "wtd_net_pct": -0.7132167096482489,
+     "wtd_fee_pct": 3.1953740535390573,
+     "wtd_cost_pct": 0.6354810024626187,
+     "wtd_hodl_pct": 0.3679066968558455,
+     "wtd_net_usd": -3.5741198854443157,
+     "wtd_fees_usd": 16.012874897195413,
+     "wtd_costs_usd": 3.184565444132553
+    }
+   },
+   "kill_level": "none",
+   "kill_levels": {
+    "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e": "exit_slot",
+    "robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7": "none",
+    "robinhood:0x62ab521f71431f78ac374cdbadc6cda3c8916b6c": "none"
+   },
+   "book_state": "open",
+   "position": {
+    "tick_lower": -218380,
+    "tick_upper": -218090,
+    "liquidity": 1821500858463014,
+    "price_lower": 328.36078007363363,
+    "price_upper": 338.0221727690041
+   },
+   "in_range": false,
+   "last_decision": {
+    "ts": 1792627200,
+    "key": [
+     "stock",
+     "robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7",
+     "primary",
+     "k1000"
+    ],
+    "kill_level": "none",
+    "action": "remint",
+    "reason": "out of range: remint",
+    "sigma": 0.013467106228477433,
+    "half_width": 0.014604899411613914,
+    "tick_lower": -218380,
+    "tick_upper": -218090,
+    "outcome": "remint"
+   }
+  }
+ },
+ "portfolio": {
+  "k1000": {
+   "equity_a": 2503.2848040305676,
+   "net": -58.91940835970331,
+   "fees": 126.19787517905674,
+   "costs": 79.31784301556661,
+   "hodl": -75.03115099539599,
+   "total": -133.9505593550993,
+   "net_pct": -2.35368377840334,
+   "fee_pct": 5.041291145772311,
+   "cost_pct": 3.1685504936496254,
+   "hodl_pct": -2.997307812302758,
+   "total_pct": -5.350991590706098
+  },
+  "dust": {
+   "equity_a": 139.99228940833976,
+   "net": -3.9531341004882927,
+   "fees": 6.852454851556324,
+   "costs": 5.340655026236982,
+   "hodl": -4.098255673995489,
+   "total": -8.051389774483782,
+   "net_pct": -2.823822738520621,
+   "fee_pct": 4.894880196986122,
+   "cost_pct": 3.814963701792867,
+   "hodl_pct": -2.927486714672832,
+   "total_pct": -5.751309453193453
+  }
+ },
+ "pa1": {
+  "pass": false,
+  "gate_scale": "dust"
+ },
+ "rotation": {
+  "satellite": {
+   "window_h": 12,
+   "score": "fee_minus_div_loss",
+   "score_since": "2026-10-22T10:00:00Z",
+   "pools": {
+    "robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313": {
+     "chain": "robinhood",
+     "pair": "CASHCAT/WETH",
+     "net": 0.1055876664774384,
+     "net_w": 0.16119536965903475,
+     "fee": 0.1663666489242011,
+     "gate_ok": false,
+     "active": false,
+     "score": 0.10113937406611426
+    },
+    "robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49": {
+     "chain": "robinhood",
+     "pair": "WALLET/WETH",
+     "net": 3.1568740093949508,
+     "net_w": -2.5871647724325527e-15,
+     "fee": 0.0,
+     "gate_ok": false,
+     "active": false,
+     "score": 0.0
+    },
+    "robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09": {
+     "chain": "robinhood",
+     "pair": "CASHCAT/WETH",
+     "net": 0.07352627875939241,
+     "net_w": 0.20059902834348042,
+     "fee": 0.2150545738770054,
+     "gate_ok": false,
+     "active": false,
+     "score": 0.06402278537752457
+    },
+    "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e": {
+     "chain": "robinhood",
+     "pair": "WETH/HMM",
+     "net": 1.7787074759793982,
+     "net_w": 1.1527918768164573,
+     "fee": 1.3182735091279765,
+     "gate_ok": false,
+     "active": true,
+     "score": 1.2579213366793076
+    },
+    "robinhood:0x588b0785f50063260003b7790c42f1ef74902746": {
+     "chain": "robinhood",
+     "pair": "WETH/JUGGERNAUT",
+     "net": -0.05465469046696997,
+     "net_w": 0.4722535033800267,
+     "fee": 0.5871322868847666,
+     "gate_ok": false,
+     "active": false,
+     "score": 0.5871322868847666
+    },
+    "robinhood:0xd29893ffac8b29ec4db2cfe0cdb3fe1377c028ff": {
+     "chain": "robinhood",
+     "pair": "WETH/Index",
+     "net": -1.724830309229422,
+     "net_w": -9.29707734400707,
+     "fee": 2.1293495738229606,
+     "gate_ok": false,
+     "active": false,
+     "score": -2.4775202469213222
+    },
+    "bsc:0x28b12792f9d81bd529bc5572434e861c9edbbbc2": {
+     "chain": "bsc",
+     "pair": "BEM/WBNB",
+     "net": -3.9583699824603182,
+     "net_w": 3.3663900524116557e-15,
+     "fee": 0.0,
+     "gate_ok": false,
+     "active": false,
+     "score": -2.441885262216449
+    },
+    "bsc:0x3098d7a051045000d68ec0360753a40c8cabea31": {
+     "chain": "bsc",
+     "pair": "USDT/BEM",
+     "net": -3.894425463447764,
+     "net_w": -5.949224906394466e-15,
+     "fee": 0.0,
+     "gate_ok": false,
+     "active": false,
+     "score": -3.026979073561802
+    },
+    "robinhood:0xd64fbda67e1015df43fa5e49f02ca844729e5f94": {
+     "chain": "robinhood",
+     "pair": "WETH/DELTA",
+     "net": 0.8552198066426459,
+     "net_w": 0.7142490424346014,
+     "fee": 0.7185976914641098,
+     "gate_ok": false,
+     "active": false,
+     "score": 0.10077479025282343
+    },
+    "robinhood:0xb09fa4f04032b9d9e690ac4a1d29523b5f9a72dc": {
+     "chain": "robinhood",
+     "pair": "WETH/INJOH",
+     "net": 5.261533500118514,
+     "net_w": 0.7629218288254345,
+     "fee": 0.9350203758831533,
+     "gate_ok": false,
+     "active": false,
+     "score": -0.7354901453274983
+    },
+    "robinhood:0xed50bdeea8adc232f159486192a4157281d722ff": {
+     "chain": "robinhood",
+     "pair": "WETH/PONS",
+     "net": -1.762657755640569,
+     "net_w": -0.4174977669898906,
+     "fee": 0.32523928904658084,
+     "gate_ok": false,
+     "active": false,
+     "score": -0.6170799252474651
+    },
+    "bsc:0x07f071aa224e2fc2cf03ca2e6558ec6181d66a90": {
+     "chain": "bsc",
+     "pair": "CaptainBNB/WBNB",
+     "net": null,
+     "net_w": null,
+     "fee": null,
+     "gate_ok": false,
+     "active": false,
+     "score": null
+    },
+    "robinhood:0x237609918f330add285b8bc5f8f2922283d1c4c5": {
+     "chain": "robinhood",
+     "pair": "WETH/TENDIES",
+     "net": -3.232916704236554,
+     "net_w": 2.346596257860205e-15,
+     "fee": 0.0,
+     "gate_ok": false,
+     "active": false,
+     "score": -2.381288818786797
+    }
+   },
+   "best_net_by_chain": {
+    "bsc": null,
+    "robinhood": null
+   },
+   "best_net_w_by_chain": {
+    "bsc": null,
+    "robinhood": null
+   },
+   "retired": [
+    "bsc:0x3ea3f9a7b7edbfe0ba3568bfc0f30ba870b7553d",
+    "bsc:0x4d3bf29ba30f8bfe4624e7678709afa195689c5d",
+    "bsc:0x9485ff32b6b4444c21d5abe4d9a2283d127075a2",
+    "bsc:0xd3cffc6b02a34dfc72f1350339031043a854599f",
+    "robinhood:0x10cc6bd38112cac182db90b6a71d8bb5939526ba",
+    "robinhood:0x1a2d37c436446fbcdecabf9aee776fb7dcd4626e",
+    "robinhood:0x714442e9a611f8561a7df108d6d925132937cfb8"
+   ],
+   "last_eval": {
+    "ts": 1792602000,
+    "slot": "satellite",
+    "active": "robinhood:0xb09fa4f04032b9d9e690ac4a1d29523b5f9a72dc",
+    "target": "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e",
+    "reason": "rotate",
+    "entry_fee": 2.3771660960044696,
+    "active_net": 0.23555458500911192,
+    "decaying": false,
+    "mult": 2.0,
+    "cands": {
+     "robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313": {
+      "net": 0.9015781715648948,
+      "gain": 1.3320471731115657,
+      "need": 2.2674598585245365
+     },
+     "robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49": {
+      "net": -0.2079188816506206,
+      "gain": -0.886946933319465,
+      "need": 7.154600027349224,
+      "noback": true
+     },
+     "robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09": {
+      "net": 1.2516531835117337,
+      "gain": 2.0321971970052437,
+      "need": 3.2411911949894328,
+      "noback": true
+     },
+     "robinhood:0x714442e9a611f8561a7df108d6d925132937cfb8": {
+      "net": 0.2244707798894424,
+      "gain": -0.022167610239339053,
+      "need": 2.2882834449064586
+     },
+     "robinhood:0x2b0d0183d017c58b924401ca8ac362f6e01f0e9e": {
+      "net": 3.4380615541416395,
+      "gain": 6.405013938265054,
+      "need": 4.744528690207007,
+      "noback": true
+     },
+     "robinhood:0x588b0785f50063260003b7790c42f1ef74902746": {
+      "net": -0.7112646087708565,
+      "gain": -1.8936383875599365,
+      "need": 1.5942328273973017
+     },
+     "robinhood:0xd29893ffac8b29ec4db2cfe0cdb3fe1377c028ff": {
+      "net": -3.1390758033034234,
+      "gain": -6.7492607766250705,
+      "need": 1.3685489006692177
+     },
+     "robinhood:0xd64fbda67e1015df43fa5e49f02ca844729e5f94": {
+      "net": -0.21762352407954402,
+      "gain": -0.9063562181773119,
+      "need": 1.572190118612756
+     },
+     "robinhood:0xed50bdeea8adc232f159486192a4157281d722ff": {
+      "net": 0.6121252919086303,
+      "gain": 0.7531414137990368,
+      "need": 1.570652780815647
+     },
+     "robinhood:0x237609918f330add285b8bc5f8f2922283d1c4c5": {
+      "net": 1.044574082063353,
+      "gain": 1.618038994108482,
+      "need": 3.088125487834441
+     }
+    }
+   }
+  }
+ },
+ "replay_health": {
+  "unmatched": 42,
+  "discrepancies": 42
+ },
+ "feeds": {
+  "bsc": {
+   "last_state_ts": 1792707234,
+   "last_state_block": 129208012,
+   "last_poll_ok_age_s": 30.1,
+   "stale": false,
+   "polls": 26079,
+   "errors": {
+    "total": 0,
+    "consecutive": 0,
+    "last": null,
+    "last_ts": null
+   },
+   "reorgs": 0,
+   "rpc_price_disagreement": 0.0
+  },
+  "robinhood": {
+   "last_state_ts": 1792707238,
+   "last_state_block": 95449391,
+   "last_poll_ok_age_s": 30.4,
+   "stale": false,
+   "polls": 26079,
+   "errors": {
+    "total": 3,
+    "consecutive": 0,
+    "last": "logs 0x34d0dc12: RpcError: POST failed after 5 tries: <HTTPError 429: 'Too Many Requests'>",
+    "last_ts": 1792090371
+   },
+   "reorgs": 0,
+   "rpc_price_disagreement": 0.0
+  }
+ },
+ "counters": {
+  "steps": 26079,
+  "step_errors": 0,
+  "risk_refreshes": 181,
+  "kill_alerted": 55,
+  "switch_alerted": 15
+ },
+ "recent_alerts": [
+  {
+   "ts": 1792699027,
+   "iso": "2026-10-22T19:57:07Z",
+   "kind": "runner_start",
+   "state_dir": "../m4/paper_state",
+   "hyperrpc": false
+  },
+  {
+   "ts": 1792699417,
+   "iso": "2026-10-22T20:03:37Z",
+   "kind": "kill_event",
+   "engine_ts": 1792699318,
+   "pool": "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+   "trigger": "drop_from_7d_high",
+   "level": "exit_slot",
+   "value": 0.12435137312571598,
+   "threshold": 0.12,
+   "detail": "stock drop from 7d high 12.44%"
+  },
+  {
+   "ts": 1792702123,
+   "iso": "2026-10-22T20:48:43Z",
+   "kind": "kill_event",
+   "engine_ts": 1792702018,
+   "pool": "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+   "trigger": "drop_from_7d_high",
+   "level": "none",
+   "value": null,
+   "threshold": 0.12,
+   "detail": "CLEARED: drop_from_7d_high"
+  },
+  {
+   "ts": 1792703948,
+   "iso": "2026-10-22T21:19:08Z",
+   "kind": "kill_event",
+   "engine_ts": 1792703818,
+   "pool": "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+   "trigger": "drop_24h",
+   "level": "none",
+   "value": null,
+   "threshold": 0.08,
+   "detail": "CLEARED: drop_24h"
+  },
+  {
+   "ts": 1792704428,
+   "iso": "2026-10-22T21:27:08Z",
+   "kind": "universe_scan",
+   "source": "onchain",
+   "gt_error": null,
+   "rows": 1245,
+   "candidates": 6,
+   "gated": 6,
+   "added": 0
+  },
+  {
+   "ts": 1792704834,
+   "iso": "2026-10-22T21:33:54Z",
+   "kind": "kill_event",
+   "engine_ts": 1792704718,
+   "pool": "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+   "trigger": "drop_24h",
+   "level": "exit_slot",
+   "value": 0.0814985044831632,
+   "threshold": 0.08,
+   "detail": "stock 24h drop 8.15%"
+  },
+  {
+   "ts": 1792705744,
+   "iso": "2026-10-22T21:49:04Z",
+   "kind": "kill_event",
+   "engine_ts": 1792705618,
+   "pool": "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+   "trigger": "drop_24h",
+   "level": "none",
+   "value": null,
+   "threshold": 0.08,
+   "detail": "CLEARED: drop_24h"
+  }
+ ],
+ "lifetime": {
+  "k1000": {
+   "portfolio": {
+    "start_ts": 1792048618,
+    "start_iso": "2026-10-15T07:16:58Z",
+    "days": 7.6222,
+    "principal_usd": 2500,
+    "equity_usd": 2409.7654,
+    "pnl_usd": -90.2346,
+    "pnl_pct": -3.6094,
+    "fees_usd": 298.1,
+    "costs_usd": 173.6,
+    "net_usd": -53.8,
+    "hodl_usd": -36.4346
+   },
+   "slots": {
+    "main": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 1000,
+     "equity_usd": 983.7634,
+     "pnl_usd": -16.2366,
+     "pnl_pct": -1.6237,
+     "fees_usd": 61.2,
+     "costs_usd": 18.9,
+     "net_usd": 12.4,
+     "hodl_usd": -28.6366
+    },
+    "satellite": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 1000,
+     "equity_usd": 926.6057,
+     "pnl_usd": -73.3943,
+     "pnl_pct": -7.3394,
+     "fees_usd": 214.8,
+     "costs_usd": 151.3,
+     "net_usd": -71.9,
+     "hodl_usd": -1.4943
+    },
+    "stock": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 500,
+     "equity_usd": 499.3963,
+     "pnl_usd": -0.6037,
+     "pnl_pct": -0.1207,
+     "fees_usd": 22.1,
+     "costs_usd": 3.4,
+     "net_usd": 5.7,
+     "hodl_usd": -6.3037
+    }
+   }
+  },
+  "dust": {
+   "portfolio": {
+    "start_ts": 1792048618,
+    "start_iso": "2026-10-15T07:16:58Z",
+    "days": 7.6222,
+    "principal_usd": 140,
+    "equity_usd": 134.8,
+    "pnl_usd": -5.2,
+    "pnl_pct": -3.7143,
+    "fees_usd": 15.4,
+    "costs_usd": 10.5,
+    "net_usd": -3.5,
+    "hodl_usd": -1.7
+   },
+   "slots": {
+    "main": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 50,
+     "equity_usd": 49.1,
+     "pnl_usd": -0.9,
+     "pnl_pct": -1.8,
+     "fees_usd": 3.1,
+     "costs_usd": 1.2,
+     "net_usd": 0.4,
+     "hodl_usd": -1.3
+    },
+    "satellite": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 50,
+     "equity_usd": 45.9,
+     "pnl_usd": -4.1,
+     "pnl_pct": -8.2,
+     "fees_usd": 10.6,
+     "costs_usd": 8.8,
+     "net_usd": -4.1,
+     "hodl_usd": -0.0
+    },
+    "stock": {
+     "start_ts": 1792048618,
+     "start_iso": "2026-10-15T07:16:58Z",
+     "days": 7.6222,
+     "principal_usd": 40,
+     "equity_usd": 39.8,
+     "pnl_usd": -0.2,
+     "pnl_pct": -0.5,
+     "fees_usd": 1.7,
+     "costs_usd": 0.5,
+     "net_usd": 0.2,
+     "hodl_usd": -0.4
+    }
+   }
+  }
+ }
+}

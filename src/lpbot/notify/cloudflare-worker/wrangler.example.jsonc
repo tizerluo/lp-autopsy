@@ -1,0 +1,10 @@
+// Optional Cloudflare Email Worker template for lpbot alerts.
+// Copy to wrangler.jsonc, fill in your own verified addresses, and set the NOTIFY_TOKEN secret via `wrangler secret put NOTIFY_TOKEN`.
+{
+  "name": "lpbot-notify",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "send_email": [{ "name": "EMAIL", "allowed_destination_addresses": ["owner@example.com"] }],
+  "vars": { "OWNER_TO": "owner@example.com", "FROM": "lpbot@example.com" }
+}

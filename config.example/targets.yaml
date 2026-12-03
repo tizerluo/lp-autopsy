@@ -1,0 +1,52 @@
+# Clean starter slot & pool configuration (paper-only by default: live_allocation_usd = 0).
+# Copy via `lpbot init-config` and customize slots/pools before running.
+slots:
+  main:
+    cap_share: 0.60
+    class: stock
+    active: bsc:0x36696169c63e42cd08ce11f5deebbcebae652050  # USDT/WBNB 0.05% PancakeSwap v3 (example liquid pool)
+    backups: []
+  satellite:
+    cap_share: 0.333
+    class: meme
+    active: bsc:0x36696169c63e42cd08ce11f5deebbcebae652050
+    backups: []
+  stock:
+    cap_share: 0.40
+    class: stock
+    active: robinhood:0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a  # USDG/WETH 0.05% Uniswap v3
+    backups: []
+
+paper_notional_usd: 1000
+dust_allocation_usd: {main: 100, satellite: 50, stock: 0}
+
+# Keep live_allocation_usd at 0 until paper evaluation & Anvil forkcheck succeed.
+live_allocation_usd: {main: 0, satellite: 0, stock: 0}
+live_satellite_max_usd: 0
+
+owner_consent_required: []
+owner_consented: []
+
+universe:
+  enabled: true
+  slot: satellite
+  source: onchain
+  chains: [bsc, robinhood]
+  scan_every_s: 14400
+  gt_pages: 2
+  min_tvl_usd: 100000
+  min_vol24_usd: 50000
+  min_tx24: 200
+  min_age_d: 1
+  min_adv_apr: 1.0
+  top_n: 6
+  max_dynamic: 12
+  reject_ttl_s: 86400
+  retire: {keep_room: 2, min_age_h: 48, window_h: 24}
+  exit_probe_multiple: 4.0
+  max_exit_probe_bps: 150
+  entry_probe_multiple: 1.0
+  max_entry_probe_bps: 100
+  max_sell_tax: 0.01
+  max_buy_tax: 0.01
+  min_depth_multiple: 20

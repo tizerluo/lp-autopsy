@@ -1,0 +1,60 @@
+# Pre-registered primary arm (architecture spec §4). Locked during M4 acceptance.
+primary: {sigma_lag_h: 48, k: 1.0, lazy_frac: 0.5, check_utc: "00:00", sigma_cap: 0.25, min_hourly_samples: 24}
+# Shadow arms: paper only, never used for acceptance (§4.4).
+shadow:
+  k0.5:   {k: 0.5}
+  k2:     {k: 2.0}
+  strict: {lazy_frac: null}
+# Wide paper-only arms: hold inside the range; wait a continuous 24h outside,
+# then re-centre at the next existing check. No payback gate. Same sigma inputs as primary.
+# enabled_at is reporting metadata ONLY: Deployment UTC timestamp;
+# all earlier history is replay backfill, and null never gates calculations.
+  k6:  {k: 6.0, lazy_frac: 1.0, remint: {oor_wait_s: 86400, in_range_lazy_frac: null, payback_max_h: null}, enabled_at: "2026-11-11T07:09:00Z"}
+  k10: {k: 10.0, lazy_frac: 1.0, remint: {oor_wait_s: 86400, in_range_lazy_frac: null, payback_max_h: null}, enabled_at: "2026-11-11T07:09:00Z"}
+# Per-slot overrides of the PRIMARY arm only (M4a C17, 2026-10-17). Satellite: remint only once the price has left the
+# range at the daily check (lazy_frac 1.0). Evidence: M1 sweep empirical notes (volatile-quoted pools 21-23 wins / 10-12
+# losses vs 0.5, trimmed mean +1.8-2.0 %/wk) + cf replay (satellite net -7.2 % -> +6.4 % over 36 h, n = 1 path).
+# Main keeps 0.5 (FXIon/USDT prefers it in M1: +6.2 vs +5.2 %/wk). Out-of-sample check: cf variant sat_lazy0.5.
+slot_primary:
+  satellite: {lazy_frac: 1.0, since: "2026-10-17T01:30:00Z"}  # effective from the deploy: replay keeps earlier decisions
+swap_slippage_cap_bps: 50
+gas_usd_per_rebalance: 0.10  # used until live gasPrice x gasUsed constants are available
+# Paper gas estimate only. Deployment UTC timestamp; null preserves every historical chain/action.
+gas_since: "2026-12-02T16:20:00Z"  # Gas / payback fallback activation UTC
+gas_usd_per_rebalance_by_chain: {bsc: 0.05}  # measured BSC action bundles; other chains retain 0.10
+gas_used: {decrease_collect: 250000, swap: 180000, mint: 450000}
+# Ledger accounting only; null preserves historical replay. FLASH :
+accounting:
+  flash_fees_since: "2026-11-04T04:45:00Z"  # Flash fees accrue to paper virtual positions from this UTC time; earlier replay unchanged
+# Phase-1 paper decisions; main is live-mirrored and needs its own reviewed deployment UTC before enabling.
+management:
+# Phase-1 step 1 (owner approved two-step rollout 2026-10-23; tournament
+# empirical notes): satellite only. main (live-mirrored) and stock stay on legacy rules.
+  since: "2026-10-23T04:40:00Z"
+  remint_fallback_since: "2026-12-02T16:20:00Z"  # Gas / payback fallback activation UTC
+# Slot overrides default enabled: true. Example: slots: {main: {enabled: false}} keeps main on legacy rules.
+  check_every_s: 300
+  remint: {oor_wait_s: 1800, in_range_lazy_frac: null, payback_max_h: 6, payback_window_h: 24,
+           payback_min_in_range_s: 3600, payback_lookback_max_h: 720}  # 30d lookback to clear >168h post-freeze OOR deadlock
+  usd_stop: {enabled: true, x: 0.10, z: 0.20, a: 0.10, confirm_checks: 2}
+  slot_ledger_line: {enabled: true, y: 0.20}
+  exit_asset: {main: quote}
+  slots:
+# Owner approved 2026-11-04: empirical evaluation, wait 2h + payback 24h.
+# Deployment MUST set enabled:true AND the deployment UTC since together; never change only one.
+    main:
+      enabled: true  # enabled for main slot
+      since: "2026-11-04T14:00:00Z"  # main takeover UTC; legacy rules before, history unchanged
+      remint: {oor_wait_s: 7200, in_range_lazy_frac: null, payback_max_h: 24, payback_window_h: 24}
+    stock: {enabled: false}
+# Rotation engine (design spec-design addendum v2, approved 2026-10-15): the meme satellite rotates to the eligible pool
+# with the best trailing net; replaces the weekly 2-week rule for this slot. Starting values, tuned in Stage 1.
+rotation:
+  satellite: {enabled: true, every_s: 3600, window_h: 12, hold_h: 24, cost_mult: 2.0, min_dwell_h: 6,
+              decay_frac: 0.3333, decay_cost_mult: 1.0, cost_scale: dust,
+# Rotation re-entry hysteresis: a pool left by rotation within 48 h needs 2x the usual need;
+# decisions from noback_since on (replay keeps the earlier ones, C81)
+              noback_h: 48, noback_since: "2026-10-21T16:00:00Z",
+# Rotation scoring rule: score = fee % less the realised
+# divergence loss (C63); decisions from score_since on, earlier ones keep the net score on replay (C88)
+              score: fee_minus_div_loss, score_since: "2026-10-22T10:00:00Z"}

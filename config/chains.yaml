@@ -1,0 +1,22 @@
+# Verified on-chain 2026-10-15 (factory()/WETH9() of periphery match; see empirical notes).
+bsc:
+  dex: pcs_v3
+  factory: "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865"
+  pool_deployer: "0x41ff9aa7e16b8b1a8a8dc4f0efacd93d02d071c9"
+  npm: "0x46a15b0b27311cedf172ab29e4f4766fbe7f4364"
+  quoter_v2: "0xb048bbc1ee6b733fffcfb9e9cef7375518e25997"
+  router: "0x13f4ea83d0bd40e75c8222255bc855a974568dd4"  # PancakeSwap SmartRouter
+  wrapped_native: "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"  # WBNB
+  stables: ["0x55d398326f99059ff775485246999027b3197955"]  # USDT (BSC-USD, 18 decimals)
+  usd_ref_pool: "0x36696169c63e42cd08ce11f5deebbcebae652050"  # USDT/WBNB 0.05% pcs v3 (M1 reference)
+  poll_seconds: 3
+robinhood:
+  dex: uni_v3
+  factory: "0x1f7d7550b1b028f7571e69a784071f0205fd2efa"
+  npm: "0x73991a25c818bf1f1128deaab1492d45638de0d3"
+  quoter_v2: "0x33e885ed0ec9bf04ecfb19341582aadcb4c8a9e7"
+  router: "0xcaf681a66d020601342297493863e78c959e5cb2"  # SwapRouter02
+  wrapped_native: "0x0bd7d308f8e1639fab988df18a8011f41eacad73"  # WETH
+  stables: ["0x5fc5360d0400a0fd4f2af552add042d716f1d168"]  # USDG
+  usd_ref_pool: "0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a"  # USDG/WETH 0.05% v3 (M1 reference)
+  poll_seconds: 2

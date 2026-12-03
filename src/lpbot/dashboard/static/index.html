@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="app.name">LP 看板</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view" data-i18n="app.skip">跳到正文</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="LP 看板首页" data-i18n-label="app.homeLabel">
+        <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" class="logo-tile"/>
+          <path d="M10 9 H8 V23 H10 M22 9 H24 V23 H22" class="logo-stroke"/>
+          <path d="M11.5 19.5 L14.5 15.5 L17 17.5 L20.5 12.5" class="logo-stroke"/>
+          <circle cx="20.5" cy="12.5" r="1.8" class="logo-dot"/>
+        </svg>
+        <span class="brand-text"><strong data-i18n="app.name">LP 看板</strong><small data-i18n="app.tagline">只读 · 纸面与真钱</small></span>
+      </a>
+      <div class="topbar-actions">
+        <p id="freshness" class="freshness" role="status"><span class="dot" aria-hidden="true"></span><span data-i18n="app.loading">正在读取…</span></p>
+        <button id="lang" class="icon-button lang-button" type="button" aria-label="语言：中文（点击切换到英文）"></button>
+        <button id="theme" class="icon-button" type="button" aria-label="切换配色：跟随系统"></button>
+        <button id="refresh" class="icon-button" type="button" aria-label="立即刷新数据" data-i18n-label="app.refresh"></button>
+      </div>
+    </header>
+    <nav id="nav" class="nav" aria-label="页面" data-i18n-label="app.navLabel"></nav>
+    <main id="view" class="view" tabindex="-1">
+      <!-- First-load skeleton: replaced by the first render, never shown again on refreshes. -->
+      <p data-i18n="app.loadingSnapshot" class="sr-only" role="status">正在读取本地快照…</p>
+      <div class="skeleton" aria-hidden="true">
+        <div class="card sk-card"><i class="sk-line w30"></i><i class="sk-line sk-big w55"></i><i class="sk-line w80"></i><i class="sk-line sk-thin w100"></i></div>
+        <div class="card sk-card"><i class="sk-line w30"></i><i class="sk-line w90"></i><i class="sk-line w70"></i></div>
+        <div class="card sk-card"><i class="sk-line w30"></i><i class="sk-line sk-block w100"></i></div>
+      </div>
+    </main>
+    <footer class="footer" data-i18n="app.footer">只读本地文件，不能下单、不能改参数 · 每 60 秒自动刷新 · 时间按本设备时区显示</footer>
+  </div>
+</body>
+</html>

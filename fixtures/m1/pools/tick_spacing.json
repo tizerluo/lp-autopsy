@@ -1,0 +1,48 @@
+{
+ "_source": "on-chain tickSpacing() / fee() eth_call, 2026-10-18 (M4a C28)",
+ "bsc_0x02eda8dbc9": {
+  "pool": "0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6",
+  "tick_spacing": 50,
+  "fee": 2500
+ },
+ "bsc_0x47bc067222": {
+  "pool": "0x47bc06722295ac316a569eef87ac32faa455f441",
+  "tick_spacing": 10,
+  "fee": 500
+ },
+ "bsc_0x8768c8969e": {
+  "pool": "0x8768c8969e177575e37435b8295afa2dfb231c86",
+  "tick_spacing": 50,
+  "fee": 2500
+ },
+ "robinhood_0x34d0dc122c": {
+  "pool": "0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7",
+  "tick_spacing": 10,
+  "fee": 500
+ },
+ "robinhood_0x62ab521f71": {
+  "pool": "0x62ab521f71431f78ac374cdbadc6cda3c8916b6c",
+  "tick_spacing": 10,
+  "fee": 500
+ },
+ "robinhood_0x9501a20bed": {
+  "pool": "0x9501a20bedb8bea0798fe5d4c411f5e270965d49",
+  "tick_spacing": 200,
+  "fee": 10000
+ },
+ "robinhood_0xa70fc67c9f": {
+  "pool": "0xa70fc67c9f69da90b63a0e4c05d229954574e313",
+  "tick_spacing": 200,
+  "fee": 10000
+ },
+ "robinhood_0xc3c9f01714": {
+  "pool": "0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+  "tick_spacing": 10,
+  "fee": 500
+ },
+ "robinhood_0xd42a491087": {
+  "pool": "0xd42a491087a15e5afd51feb3606066cc152d2b09",
+  "tick_spacing": 60,
+  "fee": 3000
+ }
+}

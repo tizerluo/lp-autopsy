@@ -1,0 +1,218 @@
+{
+ "bsc:0x8768c8969e177575e37435b8295afa2dfb231c86": {
+  "chain": "bsc",
+  "address": "0x8768c8969e177575e37435b8295afa2dfb231c86",
+  "dex": "pcs_v3",
+  "token0": {
+   "address": "0x55d398326f99059ff775485246999027b3197955",
+   "symbol": "USDT",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1",
+   "symbol": "FXIon",
+   "decimals": 18
+  },
+  "fee": 2500,
+  "tick_spacing": 50,
+  "fee_protocol": 209718400
+ },
+ "bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6": {
+  "chain": "bsc",
+  "address": "0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6",
+  "dex": "pcs_v3",
+  "token0": {
+   "address": "0x9b8e987e6fec8cf1380c4dca7071e2c7853aeea1",
+   "symbol": "FXIon",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+   "symbol": "WBNB",
+   "decimals": 18
+  },
+  "fee": 2500,
+  "tick_spacing": 50,
+  "fee_protocol": 209718400
+ },
+ "bsc:0x47bc06722295ac316a569eef87ac32faa455f441": {
+  "chain": "bsc",
+  "address": "0x47bc06722295ac316a569eef87ac32faa455f441",
+  "dex": "pcs_v3",
+  "token0": {
+   "address": "0x205812cdbed920aff76c6580abd681a46d11efc7",
+   "symbol": "QQQB",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+   "symbol": "WBNB",
+   "decimals": 18
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 222825800
+ },
+ "bsc:0x36696169c63e42cd08ce11f5deebbcebae652050": {
+  "chain": "bsc",
+  "address": "0x36696169c63e42cd08ce11f5deebbcebae652050",
+  "dex": "pcs_v3",
+  "token0": {
+   "address": "0x55d398326f99059ff775485246999027b3197955",
+   "symbol": "USDT",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+   "symbol": "WBNB",
+   "decimals": 18
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 222825800
+ },
+ "robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313": {
+  "chain": "robinhood",
+  "address": "0xa70fc67c9f69da90b63a0e4c05d229954574e313",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+   "symbol": "CASHCAT",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "fee": 10000,
+  "tick_spacing": 200,
+  "fee_protocol": 102
+ },
+ "robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49": {
+  "chain": "robinhood",
+  "address": "0x9501a20bedb8bea0798fe5d4c411f5e270965d49",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x0339f5459fc690ac85f1782e15782a151b4a9e1b",
+   "symbol": "WALLET",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "fee": 10000,
+  "tick_spacing": 200,
+  "fee_protocol": 102
+ },
+ "robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09": {
+  "chain": "robinhood",
+  "address": "0xd42a491087a15e5afd51feb3606066cc152d2b09",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+   "symbol": "CASHCAT",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "fee": 3000,
+  "tick_spacing": 60,
+  "fee_protocol": 102
+ },
+ "robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e": {
+  "chain": "robinhood",
+  "address": "0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+   "symbol": "SPCX",
+   "decimals": 18
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 68
+ },
+ "robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7": {
+  "chain": "robinhood",
+  "address": "0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+   "symbol": "GOOGL",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+   "symbol": "USDG",
+   "decimals": 6
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 68
+ },
+ "robinhood:0x62ab521f71431f78ac374cdbadc6cda3c8916b6c": {
+  "chain": "robinhood",
+  "address": "0x62ab521f71431f78ac374cdbadc6cda3c8916b6c",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+   "symbol": "NVDA",
+   "decimals": 18
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 68
+ },
+ "robinhood:0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a": {
+  "chain": "robinhood",
+  "address": "0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+   "symbol": "WETH",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+   "symbol": "USDG",
+   "decimals": 6
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 68
+ },
+ "robinhood:0xc61284332117c3fb23a2a56cceffd07f7af60029": {
+  "chain": "robinhood",
+  "address": "0xc61284332117c3fb23a2a56cceffd07f7af60029",
+  "dex": "uni_v3",
+  "token0": {
+   "address": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+   "symbol": "SPCX",
+   "decimals": 18
+  },
+  "token1": {
+   "address": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+   "symbol": "USDG",
+   "decimals": 6
+  },
+  "fee": 500,
+  "tick_spacing": 10,
+  "fee_protocol": 68
+ }
+}

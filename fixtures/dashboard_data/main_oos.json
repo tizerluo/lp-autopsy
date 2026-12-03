@@ -1,0 +1,63 @@
+{
+  "schema": "lpbot-main-oos/1",
+  "title": {"zh": "主槽新旧规则对比（样本外）", "en": "Main slot: old vs. new rules (out of sample)"},
+  "as_of": "2026-11-04T12:10:00Z",
+  "source": "reports/p1-main-oos-2026-11-04.md",
+  "window": {"start": "2026-10-23T04:40:00Z", "end": "2026-11-04T12:10:00Z", "days": 12.3},
+  "summary": {
+    "zh": "出区间等 2 小时、24 小时内能回本才重铺：相对拿着不动 +0.10%；现行规则 −0.43%。13 天里 11 天领先、2 天持平。",
+    "en": "Wait 2 hours after leaving the range and reset only if it pays back within 24 hours: +0.10% vs. just holding; the current rule −0.43%. Ahead on 11 of 13 days, level on 2."
+  },
+  "decision": {
+    "zh": "据此在 11-04 将主槽切换为新规则，11-04 UTC 14:00 起生效。",
+    "en": "Based on this comparison, the Main slot switched to the new rules on 11-04; they took effect at 11-04 14:00 UTC."
+  },
+  "adopted_since": "2026-11-04T14:00:00Z",
+  "rows": [
+    {"label": {"zh": "现行规则（每天 UTC 0 点检查）", "en": "Current rule (checked daily at 00:00 UTC)"},
+     "usd1000_pct": 2.87, "usd1000_usd": 29.15, "net_pct": -0.43, "fees_pct": 3.22, "costs_pct": 1.31,
+     "max_drawdown_pct": 2.75, "usd90_pct": 2.10, "usd90_usd": 1.91},
+    {"label": {"zh": "出区间等 2 小时、24 小时内能回本才重铺（擂台推荐）", "en": "Wait 2 hours, pay back within 24 hours (tournament pick)"},
+     "pick": true,
+     "usd1000_pct": 3.40, "usd1000_usd": 34.46, "net_pct": 0.10, "fees_pct": 4.40, "costs_pct": 1.81,
+     "max_drawdown_pct": 2.21, "usd90_pct": 2.53, "usd90_usd": 2.31},
+    {"label": {"zh": "出区间等 30 分钟、6 小时内能回本才重铺（卫星槽参数）", "en": "Wait 30 minutes, pay back within 6 hours (Satellite slot settings)"},
+     "usd1000_pct": 3.22, "usd1000_usd": null, "net_pct": -0.08, "fees_pct": 4.08, "costs_pct": 1.89,
+     "max_drawdown_pct": 2.21, "usd90_pct": 2.73, "usd90_usd": 2.49},
+    {"label": {"zh": "出区间等 2 小时、不设回本门槛", "en": "Wait 2 hours, no payback rule"},
+     "usd1000_pct": 3.40, "usd1000_usd": null, "net_pct": 0.10, "fees_pct": 4.40, "costs_pct": 1.81,
+     "max_drawdown_pct": 2.21, "usd90_pct": 2.53, "usd90_usd": null}
+  ],
+  "hodl_note": {
+    "zh": "这段时间拿着币不动约 +3.3%（FXIon 上涨），所以各组的美元损益都被它抬高了；「相对拿着不动」那一列才是规则本身的差别。",
+    "en": "Just holding the coins made about +3.3% over this stretch (FXIon rose), which lifts every group's dollar P&L; the “Vs. just holding” column is the difference the rules themselves made."
+  },
+  "daily": {
+    "current_label": {"zh": "现行规则", "en": "Current rule"},
+    "recommended_label": {"zh": "擂台推荐", "en": "Tournament pick"},
+    "current": [1.11, 0.78, 0.58, 1.12, 2.17, 1.10, 2.13, 2.04, 2.04, 2.04, 1.68, 1.90, 2.87],
+    "recommended": [1.11, 1.08, 1.00, 1.67, 2.16, 2.65, 3.20, 2.62, 2.62, 2.62, 2.21, 2.43, 3.40],
+    "note": {
+      "zh": "$1000 那一档每天收盘时的累计美元损益（%）。推荐组 13 天中 11 天领先，2 天持平：第 1 天相同，第 5 天 −0.01。",
+      "en": "Cumulative dollar P&L (%) of the $1000 size at the end of each day. The pick was ahead on 11 of 13 days and level on 2: the same on day 1, −0.01 on day 5."
+    }
+  },
+  "gains": [
+    {"zh": "撤出后回来得早：风控解除后，新规则在下一次 5 分钟检查就重新进场，现行规则要等到第二天 UTC 0 点（10-24 那次晚约 14 小时，10-30 那次晚约 8 小时）。",
+     "en": "It comes back sooner after an exit: once a risk control clears, the new rules re-enter at the next 5-minute check, while the current rule waits for 00:00 UTC the next day (about 14 hours later on 10-24, about 8 hours later on 10-30)."},
+    {"zh": "出区间后重铺得早：FXIon/WBNB 10-27 15:26 出区间，新规则 17:26 重铺；现行规则要到 10-29 UTC 0 点，中间约 30 小时没有手续费。",
+     "en": "It resets sooner after leaving the range: FXIon/WBNB left the range at 10-27 15:26 and the new rules reset it at 17:26; the current rule would have waited for 10-29 00:00 UTC, about 30 hours without fees."},
+    {"zh": "等 2 小时省掉了很多来回：出区间后两小时内价格自己回来的情况很多，新规则不动，省下重铺成本。风控撤出次数两边相同（16 次），撤出不是新规则造成的。",
+     "en": "Waiting 2 hours saved many round trips: the price often came back by itself within two hours, and the new rules left it alone and saved the reset cost. Both sides had the same number of risk exits (16), so the exits were not caused by the new rules."}
+  ],
+  "limitations": [
+    {"zh": "只有约 12 天、一条价格走势，而且这段时间 FXIon 在涨。",
+     "en": "Only about 12 days and a single price path, and FXIon was rising over this stretch."},
+    {"zh": "「24 小时内能回本才重铺」这一条在这段时间没起作用：它拦下的几次重铺都在备选池上，不在正在用的池，所以结果和「不设回本门槛」完全一样，证据仍然不够。",
+     "en": "The “pay back within 24 hours” rule did nothing in this stretch: the few resets it blocked were all on backup pools, not the pool in use, so the result is exactly the same as with no payback rule, and the evidence is still thin."},
+    {"zh": "主槽有真钱跟随，没有「只在纸面」的开关：换规则后，真钱仓位会在一天里任何时候跟着重铺、重新进场，不再只在 UTC 0 点。部署前要核对单日 $200 额度够用，并确认跟随程序在这些时刻能执行。",
+     "en": "Real money follows the Main slot and there is no paper-only switch: under the new rules the real position resets and re-enters at any time of day, not only at 00:00 UTC. Before deploying, the $200 daily limit had to be checked as enough and the follower confirmed able to act at those times."},
+    {"zh": "纸面成本按 $90 真钱的真实 gas 算；17 天的真钱对账偏差都在 ±$0.08 以内，可以作为参考。",
+     "en": "Paper costs use the real gas of the $90 real-money position; 17 days of real-money reconciliation stayed within ±$0.08, which can serve as a reference."}
+  ]
+}

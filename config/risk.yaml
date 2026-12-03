@@ -1,0 +1,65 @@
+# Kill switch + caps (architecture spec §5). Thresholds are pre-registered; [OQ-3] may change the meme column.
+caps:
+  slot_share: {main: 0.60, satellite: 0.333, stock: 0.40}
+  chain_share: {robinhood: 0.50}
+  max_share_of_inrange_liquidity: 0.005
+  max_exit_cost_bps_at_mint: 100
+  mint_exit_cost_new_position_since: "2026-10-22T23:35:00Z"  # Cap new position exit impact ex-fee from this UTC time: from this UTC time, cap the new position's exit impact ex-fee; null keeps legacy replay
+  quote_coverage_since: "2026-10-23T00:15:00Z"  # Reject local quotes through uncovered bitmap words from this UTC time: reject local quotes through uncovered bitmap words from this UTC time; null = diagnostics only
+kill:
+  stock:
+    drop_24h: 0.08
+    drop_from_7d_high: 0.12
+  meme:
+    drop_24h: 0.25
+    drop_from_7d_high: 0.35
+  exit_quote_bps_no_remint: 150
+  exit_quote_bps_exit_after_s: 3600
+  exit_quote_fresh_reading_since: "2026-10-22T13:00:00Z"  # C89: from this UTC time the exit timer runs on quote reading times (2x fail-safe without a fresh one); null = off
+  exit_quote_open_book_since: "2026-10-22T14:30:00Z"  # C93: from this UTC time an injected exit quote counts only while the book is open; null = off
+  tvl_drop_24h: 0.40
+  clear_hysteresis: {frac: 0.10, triggers: [exit_quote_bps_no_remint, tvl_drop_24h], since: "2026-10-22T17:30:00Z"}  # C79 : once active, clear only at <= 90% of the threshold; the exit-quote timer keeps running in the band; null = off
+# KS R1–R3: since keys set at the approved deploy (2026-11-02T07:00:00Z). A replay before each key is legacy-identical.
+# Stock-only pool drop = ALERT + block new entries; it does not exit, cool down, or block reminting an existing pool.
+  pool_drop_soft: {classes: [stock], triggers: [liquidity_drop, tvl_drop_24h], since: "2026-11-02T07:00:00Z"}  # Soft pool-drop alert (blocks rotation-in without force-exiting)
+# Calendar entry example: {pool: robinhood:0x0123..., ts_utc: "2026-11-02T21:00:00Z", kind: earnings, source: issuer-IR}.
+# Values are reviewed offline before deploy: canonical `chain:0xpool`, UTC event time, kind, and source URL/name.
+# The planned exit is pre_exit_s before ts_utc; re-entry is the first subsequent NYSE regular opening plus one hour.
+  event_calendar:  # Earnings / scheduled-event freeze calendar
+    since: "2026-11-02T07:00:00Z"
+    pre_exit_s: 1800
+    events:
+# NVDA Q3 FY2027: results "publicly announced at approximately 1:20 p.m. PT" Tue 2026-11-17 (PST, UTC-8) = 21:20Z.
+      - {pool: "robinhood:0x62ab521f71431f78ac374cdbadc6cda3c8916b6c", ts_utc: "2026-11-17T21:20:00Z", kind: earnings, source: "NVIDIA IR 2026-10-28 https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Sets-Conference-Call-for-Third-Quarter-Financial-Results/default.aspx"}
+# Keep this separate from clear_hysteresis so adding price triggers cannot rewrite the existing 10-22 replay.
+  price_clear_hysteresis: {frac: 0.10, triggers: [drop_24h, drop_from_7d_high], since: "2026-11-02T07:00:00Z"}  # Price kill-switch hysteresis band
+  liquidity_drop: {share: 0.5, baseline_window_s: 86400, hold_s: 900, band_pct: 0.02, sample_s: 120}  # sustained pull of the depth within +-2 % of the price (C4; not churn/JIT/wall migration)
+  sell_tax_max: 0.01
+  top10_holder_jump_pp_1h: 10  # meme only
+  anchor_deviation: 0.02  # stock only, sister pools
+  anchor_deviation_s: 1800
+  stable_depeg_alert: 0.01
+  stable_depeg_exit: 0.03
+# 业主 2026-10-24 批准三层熔断。以下作用于 primary / risk_scale（默认 k1000）的美元权益。
+# UTC 生效时间（含边界）；null = 保持旧规则：全组合回撤会 HALT_ALL。部署时填写 UTC 时间，勿回填历史时间。
+# reset-halt 的历史峰值/静默再停机修复始终生效，不受此开关限制；已有 journal 放行无需重复执行。
+  risk_layers_since: "2026-10-24T11:20:00Z"  # Enable three-layer risk model from this UTC time: three risk layers from this UTC time
+# 真钱跟随的逻辑槽名（必须在 targets.slots 中）；只保护该槽活动池，含历次换池权益偏移。
+# 改名会把硬闸移到另一槽；真钱 follower 的目标须由部署方同时核对，此配置不会改 follower。
+  live_slot: main
+# 生效后，该槽自首次有权益起记峰值；回撤比例（0.12 = 12%，达到即触发）。
+# 触发后撤出该槽当前池并 hold 逻辑槽；owner resume-slot 放行时按当前权益重设峰值，无新增冷却。
+  live_slot_drawdown_exit: 0.12
+# 全组合美元峰值回撤比例（0.12 = 12%）。since 前 HALT_ALL；since 后只作持久提醒，不撤任何池。
+# 提醒期间，禁止批准人工加仓或新开真钱槽；标记仅供人/Agent 审批参考，不拦自动开仓、重入、换池或重铺，真钱照常跟随。
+# owner reset-halt 确认后清除提醒并按当前权益重设组合峰值；主槽硬闸/hold 仍按原规则拦截。
+  portfolio_drawdown_halt: 0.12
+  portfolio_week_loss_satellite_stop: 0.08
+  feed_stale_s: 600
+  rpc_price_disagreement: 0.005
+  gas_spike_x: 5
+cooldown_after_exit_s: 259200  # 72h
+kill_exec_extra_slippage_bps: 50  # paper accounting of kill executions
+anchors:  # sister pools for the anchor-deviation rule
+  bsc:0x8768c8969e177575e37435b8295afa2dfb231c86: bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6
+  robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e: robinhood:0xc61284332117c3fb23a2a56cceffd07f7af60029  # SPCX/USDG 0.05%

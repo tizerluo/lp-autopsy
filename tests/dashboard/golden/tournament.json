@@ -1,0 +1,202 @@
+{
+  "schema": "lpbot-tournament/1",
+  "title": {
+    "zh": "参数擂台（37 组历史回放）",
+    "en": "Parameter tournament (37-group replay)"
+  },
+  "as_of": "2026-10-23T00:00:00Z",
+  "source": "reports/p1-tournament/report-2026-10-23.md",
+  "window": {
+    "start": "2026-10-15T07:16:00Z",
+    "days": 7.8
+  },
+  "capital_usd": 1000,
+  "yardstick": {
+    "zh": "主要看赚了多少美元；同时看比拿着不动多赚了多少、花了多少成本、中途最多亏过多少。都按每槽 $1000 的标准规模算。",
+    "en": "Mainly how many dollars each group made; also how much more than just holding, how much it spent on costs, and the most it was ever down along the way. All at the standard size of $1000 per slot."
+  },
+  "setup": {
+    "zh": "对照组是做实验时的旧规则（每天 UTC 0 点检查一次）。其余 36 组改成每 5 分钟检查一次，并把三样设定各换几种组合起来：价格出区间后等多久再重铺（不等 / 30 分钟 / 2 小时）、重铺的成本要能在多久内赚回来才铺（不限 / 24 小时 / 6 小时）、美元止损（不设 / 5% / 10% / 15%；另有一条从最高点回落 20% 的线，涨过 10% 后才启用，要连续两次确认）。所有组都加上槽级总账线 20%（这只是实验里的设定；后来真正启用它的是卫星槽（10-23 起）和主槽（11-04 UTC 14:00 起），股票槽没有启用）。37 组从同一个起点出发，用同一段真实成交逐笔重放，成本按真实情况扣。",
+    "en": "The control group is the old rule in use when the experiment ran (checked once a day at 00:00 UTC). The other 36 groups check every 5 minutes and combine a few choices for three settings: how long to wait after the price leaves the range before resetting it (no wait / 30 minutes / 2 hours); how soon a range reset must earn back its cost before it is done (no limit / 24 hours / 6 hours); and the dollar stop-loss (none / 5% / 10% / 15%; plus a line 20% below the peak, active only after a 10% gain and needing two confirmations in a row). Every group also has a 20% slot loss line (an experiment setting only; later the Satellite slot (since 10-23) and the Main slot (since 11-04 14:00 UTC) actually turned it on, and the Stock slot did not). All 37 groups start from the same point, replay the same real trades one by one, and pay costs as they really were."
+  },
+  "slots": [
+    {
+      "slot": "main",
+      "control": {
+        "label": {
+          "zh": "旧规则（每天 UTC 0 点检查一次）",
+          "en": "Old rule (checked once a day at 00:00 UTC)"
+        },
+        "total_pct": -2.13,
+        "max_drawdown_pct": 4.06
+      },
+      "best": {
+        "label": {
+          "zh": "出区间等 2 小时、24 小时内能回本才重铺",
+          "en": "Wait 2 hours after leaving the range; reset only if it pays back within 24 hours"
+        },
+        "total_pct": -0.03,
+        "max_drawdown_pct": 2.64
+      },
+      "recommended": {
+        "label": {
+          "zh": "出区间等 2 小时、24 小时内能回本才重铺、美元止损 10%",
+          "en": "Wait 2 hours after leaving the range; reset only if it pays back within 24 hours; 10% dollar stop-loss"
+        },
+        "total_pct": -0.03,
+        "max_drawdown_pct": 2.64,
+        "note": {
+          "zh": "这周美元止损在主槽没有触发过，所以成绩和最佳那组一样",
+          "en": "The dollar stop-loss never fired in the Main slot this week, so the result equals the best group's"
+        }
+      },
+      "stability": {
+        "verdict": "stable",
+        "text": {
+          "zh": "「出区间等 2 小时」的那些组，7 天里 5 天赢、只输 1 天，但每天赢得都不多（最多 0.9 个百分点）。设不设「24 小时内回本」，差别只出现在最后半天，还看不出来。",
+          "en": "The groups that wait 2 hours after leaving the range won on 5 of 7 days and lost only 1, but never by much (at most 0.9 percentage points a day). Whether they also require a 24-hour payback only made a difference in the last half day, so it can't be told yet."
+        }
+      },
+      "adoption": {
+        "status": "adopted",
+        "since": "2026-11-04T14:00:00Z",
+        "text": {
+          "zh": "已采用：样本外对比（见上面的「主槽新旧规则对比」）验证后，11-04 UTC 14:00 起主槽按推荐组的规则运行",
+          "en": "Adopted: following the out-of-sample comparison (see “Main slot: old vs. new rules” above), the Main slot has run on the recommended group's rule since 11-04 14:00 UTC"
+        }
+      },
+      "notes": []
+    },
+    {
+      "slot": "satellite",
+      "control": {
+        "label": {
+          "zh": "旧规则（每天 UTC 0 点检查一次）",
+          "en": "Old rule (checked once a day at 00:00 UTC)"
+        },
+        "total_pct": -3.02,
+        "max_drawdown_pct": 23.1
+      },
+      "best": {
+        "label": {
+          "zh": "6 小时内能回本才重铺（等多久影响不大）",
+          "en": "Reset only if it pays back within 6 hours (how long it waits matters little)"
+        },
+        "total_pct": 7.36,
+        "max_drawdown_pct": 13.54
+      },
+      "recommended": {
+        "label": {
+          "zh": "出区间等 30 分钟、6 小时内能回本才重铺、美元止损 10%",
+          "en": "Wait 30 minutes after leaving the range; reset only if it pays back within 6 hours; 10% dollar stop-loss"
+        },
+        "total_pct": 7.14,
+        "max_drawdown_pct": 13.56,
+        "note": {
+          "zh": "比最佳那组（不设止损）少赚 0.22 个百分点：这周止损触发了 4–12 次，但没遇上真正需要它的暴跌",
+          "en": "Made 0.22 percentage points less than the best group (no stop-loss): the stop-loss fired 4–12 times this week, but no crash came that really needed it"
+        }
+      },
+      "stability": {
+        "verdict": "mixed",
+        "text": {
+          "zh": "设了回本门槛（6 小时或 24 小时）的那些组，7 天里 5 天赢、2 天输；赢得最多的 10.5 个百分点集中在 10-21 那一天（那天换到的池子不一样，有运气成分）。方向是对的，但选 6 小时还是 24 小时还看不出来。",
+          "en": "The groups with a payback rule (6 or 24 hours) won on 5 of 7 days and lost on 2; the biggest win, 10.5 percentage points, came on one day, 10-21 (they switched to a different pool that day, partly luck). The direction is right, but 6 hours versus 24 hours can't be told apart yet."
+        }
+      },
+      "adoption": {
+        "status": "adopted",
+        "since": "2026-10-23T04:40:00Z",
+        "text": {
+          "zh": "已采用：卫星槽从上面这个时间起按新规则运行",
+          "en": "Adopted: the Satellite slot runs on the new rule from the time above"
+        }
+      },
+      "notes": [
+        {
+          "zh": "不设回本门槛的组成绩最差，亏了 17%–20%：重铺追着 meme 行情跑，成本把钱吃光了",
+          "en": "Groups without a payback rule did worst, losing 17%–20%: range resets chased meme price moves and costs ate the money"
+        },
+        {
+          "zh": "美元止损这周触发了 4–12 次",
+          "en": "The dollar stop-loss fired 4–12 times this week"
+        }
+      ]
+    },
+    {
+      "slot": "stock",
+      "control": {
+        "label": {
+          "zh": "旧规则（每天 UTC 0 点检查一次）",
+          "en": "Old rule (checked once a day at 00:00 UTC)"
+        },
+        "total_pct": -0.39,
+        "max_drawdown_pct": 8.11
+      },
+      "best": {
+        "label": {
+          "zh": "出区间马上重铺、不设回本门槛",
+          "en": "Reset right after leaving the range; no payback rule"
+        },
+        "total_pct": 0.59,
+        "max_drawdown_pct": 7.11
+      },
+      "recommended": {
+        "label": {
+          "zh": "维持现状，只加美元止损 10%",
+          "en": "Keep as is; only add a 10% dollar stop-loss"
+        },
+        "total_pct": -0.39,
+        "max_drawdown_pct": 8.11,
+        "note": {
+          "zh": "这周美元止损在股票槽没有触发过，所以成绩和对照组一样",
+          "en": "The dollar stop-loss never fired in the Stock slot this week, so the result equals the control group's"
+        }
+      },
+      "stability": {
+        "verdict": "unsupported",
+        "text": {
+          "zh": "没有哪组能稳定地赢：7 天里赢 3–4 天、输 2–4 天，差距都在 1 个百分点以内，主要看哪天运气。所以不建议改。",
+          "en": "No group won consistently: 3–4 wins and 2–4 losses in 7 days, all within 1 percentage point, mostly down to luck on the day. So no change is recommended."
+        }
+      },
+      "adoption": {
+        "status": "unchanged",
+        "since": null,
+        "text": {
+          "zh": "维持现在的规则",
+          "en": "Keep the current rule"
+        }
+      },
+      "notes": []
+    }
+  ],
+  "findings": [
+    {
+      "zh": "所有组都没有触发槽级总账线（亏 20% 就停槽）。",
+      "en": "No group hit the slot loss line (the slot stops at a 20% loss)."
+    },
+    {
+      "zh": "槽级总账线和美元止损：卫星槽 10-23 起启用，主槽 11-04 UTC 14:00 起启用，股票槽没有启用。槽级总账线触发后撤出并停住整个槽，确认原因后在本机执行放行。美元止损只撤出那一个池，这个池 72 小时内不会再被选中，不需要人工确认，之后按规则自动再进场或换池。",
+      "en": "The slot loss line and the dollar stop-loss: on for the Satellite slot since 10-23 and for the Main slot since 11-04 14:00 UTC, not on for the Stock slot. When the slot loss line fires, the whole slot exits and stops, and resumes after confirming the cause and running the release on this machine. The dollar stop-loss exits only that one pool, which is then not picked again for 72 hours, with no manual confirmation needed; later the rules may re-enter it or switch pools on their own."
+    }
+  ],
+  "limitations": [
+    {
+      "zh": "只有大约 7.8 天的数据，又是在同一段行情里挑出来的，成绩最好的那组可能只是碰巧适合这几天。",
+      "en": "There are only about 7.8 days of data, and the groups were picked on that same stretch of market, so the best group may just happen to suit these days."
+    },
+    {
+      "zh": "卫星槽各组的差距，很大一部分来自换到了不同的池子，不全是参数的功劳。",
+      "en": "Much of the gap between Satellite slot groups comes from switching to different pools, not only from the parameters."
+    },
+    {
+      "zh": "回本门槛是按过去的手续费和波动估的，不能保证以后也这样。",
+      "en": "The payback rule is estimated from past fees and price swings; there is no guarantee the future will look the same."
+    },
+    {
+      "zh": "主槽有真钱跟着：改了规则，真钱的重铺时间也会跟着变。",
+      "en": "Real money follows the Main slot: changing the rule also changes when the real money resets its range."
+    }
+  ]
+}

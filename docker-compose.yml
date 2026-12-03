@@ -1,0 +1,39 @@
+# Paper-mode + read-only dashboard stack (no private keys, no live signing).
+# Run: docker compose up --build
+services:
+  paper:
+    build: .
+    command: ["run", "--state-dir", "/data/state/paper", "--cfg-dir", "/app/config.example"]
+    volumes:
+      - ./state:/data/state
+      - ./config.example:/app/config.example:ro
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    # Bound strictly to host loopback; expose externally only behind your own auth proxy.
+    command:
+      - "dashboard"
+      - "--port"
+      - "8790"
+      - "--status"
+      - "/data/state/paper/status.json"
+      - "--alerts"
+      - "/data/state/paper/alerts.log"
+      - "--portfolio-daily"
+      - "/data/state/paper/portfolio_daily.jsonl"
+      - "--live-status"
+      - "/data/state/live/live_status.json"
+      - "--recon"
+      - "/data/state/live/recon_daily.jsonl"
+      - "--books-dir"
+      - "/data/state/books"
+      - "--observe-status"
+      - "/data/state/observe/status.json"
+    network_mode: "host"
+    volumes:
+      - ./state:/data/state:ro
+    restart: unless-stopped

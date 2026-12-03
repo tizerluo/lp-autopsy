@@ -1,0 +1,134 @@
+{
+ "updated": "2026-12-03T00:00:00Z",
+ "maintainer": "operator",
+ "items": [
+  {
+   "id": "v4-obs",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "支持 Uniswap v4 与 PancakeSwap Infinity 纸面观察",
+    "en": "Uniswap v4 & PancakeSwap Infinity paper observation"
+   },
+   "note": {
+    "zh": "候选池观察支持 v4 与 Infinity 集中流动性池，自动过滤零费率池以及可改写金额流的扩展合约。",
+    "en": "Candidate pool watch supports v4 and Infinity concentrated-liquidity pools, automatically filtering out zero-fee pools and hooks that rewrite transfer amounts."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "risk-layers",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "三层风控：纸面波动不再直接误撤真钱",
+    "en": "Three risk layers: paper losses no longer pull real money"
+   },
+   "note": {
+    "zh": "主槽回撤 12% 触发真钱撤出并等待确认放行；三槽合计回撤 12% 发出持久提醒而不强平；各纸面槽按独立规则止损。",
+    "en": "A 12% fall in the Main slot exits real money and waits for manual release; a 12% combined fall raises a standing alert without forced exits; paper slots follow their own stop rules."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "payback-rule",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "出区间等待与回本门控",
+    "en": "Out-of-range wait and payback gate"
+   },
+   "note": {
+    "zh": "价格离开区间后先等待再判断，只有预计净手续费能在目标窗口内赚回换币和 gas 成本时才重新设置区间。",
+    "en": "After the price leaves the range, wait before acting and reset only when expected net fees can cover swap and gas costs within the target payback window."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "obs-watch",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "独立候选池纸面观察系统",
+    "en": "Independent candidate-pool paper watch"
+   },
+   "note": {
+    "zh": "按真实成交对连续上榜的候选池做纯纸面跟踪，对比常规区间与超窄区间，不影响主策略账本。",
+    "en": "Tracks qualifying candidate pools purely on paper from real trades, comparing regular and ultra-narrow ranges without touching the main books."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "apr-cap",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "候选池手续费年化防虚高封顶",
+    "en": "Sampled fee-APR cap for candidate ranking"
+   },
+   "note": {
+    "zh": "结合逐笔成交抽样与最低成交笔数门控，避免极薄区间被单笔大单放大出虚高手续费年化。",
+    "en": "Combines trade-level sampling with a minimum sample count so thin liquidity pockets cannot inflate headline fee APR."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "flash-fees",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "闪电贷手续费纳入纸面核算",
+    "en": "Flash-loan fees included in paper books"
+   },
+   "note": {
+    "zh": "逐笔回放支持将池内闪电贷分成计入纸面虚拟仓位的手续费收入。",
+    "en": "Event replay credits in-range virtual positions with pool flash-loan fees."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "allowance-zero",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "交易失败自动停机与代币授权清零",
+    "en": "Fail-closed pause and zero residual token approvals"
+   },
+   "note": {
+    "zh": "每次开仓、调整或撤出后自动收回剩余代币授权；若中途异常立即暂停发送并要求先收回授权再恢复。",
+    "en": "Every open, range reset or exit revokes leftover token approvals to zero; any mid-flight failure pauses sending until approvals are cleared."
+   },
+   "owner_action": false
+  },
+  {
+   "id": "bilingual-ui",
+   "kind": {
+    "zh": "已上线",
+    "en": "Live"
+   },
+   "title": {
+    "zh": "本地只读中英双语看板",
+    "en": "Local read-only bilingual dashboard"
+   },
+   "note": {
+    "zh": "仅监听本机回环地址、无外部运行时依赖，右上角支持中英文切换并记住偏好。",
+    "en": "Listens on local loopback only with zero runtime dependencies; switch between Chinese and English from the top bar."
+   },
+   "owner_action": false
+  }
+ ]
+}

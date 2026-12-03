@@ -1,0 +1,313 @@
+{
+ "pool": "0x62ab521f71431f78ac374cdbadc6cda3c8916b6c",
+ "chain": "robinhood",
+ "kind": "v3",
+ "pair": "WETH/NVDA",
+ "risky": "NVDA",
+ "fee_tier_bps_median": 5.0,
+ "protocol_fee_share": 0.25,
+ "hooks": null,
+ "hook_danger": null,
+ "dynamic_fee": null,
+ "days": 6.9999144621386575,
+ "n_swaps": 51216,
+ "swaps_per_hour": 304.8608681638099,
+ "volume_usd_per_day": 1641839.4750498852,
+ "lp_fees_usd_per_day": 615.6898031437071,
+ "fees_over_lvr": {
+  "swap": 2.2700916328557854,
+  "1m": 1.1788806193918993,
+  "5m": 1.092390027025084,
+  "1h": 0.8136110682163394,
+  "1d": 2.7018546459854482
+ },
+ "inrange_fee_yield_per_day": 5.1921017036192416e-05,
+ "inrange_lvr_yield_per_day": {
+  "swap": 2.287177146716124e-05,
+  "1m": 4.404264196231742e-05,
+  "5m": 4.7529742813186807e-05,
+  "1h": 6.381552447414175e-05,
+  "1d": 1.921680617176771e-05
+ },
+ "markouts": {
+  "1m": {
+   "lp_markout_bps": 1.3402357212523999,
+   "fee_bps": 3.75,
+   "adverse_bps": 2.4097642787476
+  },
+  "5m": {
+   "lp_markout_bps": 1.1785155094815436,
+   "fee_bps": 3.75,
+   "adverse_bps": 2.5714844905184564
+  },
+  "1h": {
+   "lp_markout_bps": -0.16924517372114237,
+   "fee_bps": 3.75,
+   "adverse_bps": 3.9192451737211433
+  }
+ },
+ "sigma_daily": 0.013201548603143157,
+ "drift": -0.0592242378243264,
+ "max_drawdown_hourly": -0.06270609210918499,
+ "depth": {
+  "sell_1k_bps": 1.4328696114895845,
+  "sell_10k_bps": 14.310241880582941,
+  "active_virtual_usd": 13956004.155600946
+ },
+ "passive_1k": {
+  "daily_k0.25": {
+   "pnl": -46.34512302534438,
+   "fees": 34.24758521346805,
+   "costs": 1.4824547281011886,
+   "rebalances": 6,
+   "in_range_share": 0.19431807087767256,
+   "net_vs_hodl": 6.407221011311776,
+   "hodl_pnl": -52.752344036656154,
+   "divergence_ex_costs": -26.357909474055063,
+   "half_width": 0.0033003871507857893,
+   "net_yield_apr_pct": 33.40948924130544,
+   "fee_apr_pct": 178.57887650668013,
+   "cost_apr_pct": 7.730036969503407,
+   "hodl_apr_pct": -275.0691551664577
+  },
+  "daily_k0.5": {
+   "pnl": -39.42085932082966,
+   "fees": 38.068939132751524,
+   "costs": 1.4398978302426104,
+   "rebalances": 6,
+   "in_range_share": 0.4257932246412184,
+   "net_vs_hodl": 13.342155904939318,
+   "hodl_pnl": -52.76301522576898,
+   "divergence_ex_costs": -23.286885397569623,
+   "half_width": 0.006600774301571579,
+   "net_yield_apr_pct": 69.57066306514511,
+   "fee_apr_pct": 198.50475114532998,
+   "cost_apr_pct": 7.508130433325031,
+   "hodl_apr_pct": -275.12479847534735
+  },
+  "daily_k1": {
+   "pnl": -38.01160603178755,
+   "fees": 33.8919527606627,
+   "costs": 1.226072745545908,
+   "rebalances": 6,
+   "in_range_share": 0.6906765596016792,
+   "net_vs_hodl": 14.772699525951339,
+   "hodl_pnl": -52.78430555773889,
+   "divergence_ex_costs": -17.893180489165417,
+   "half_width": 0.013201548603143157,
+   "net_yield_apr_pct": 77.03001738288141,
+   "fee_apr_pct": 176.7244846283786,
+   "cost_apr_pct": 6.393171724380305,
+   "hodl_apr_pct": -275.23581370576267
+  },
+  "daily_k2": {
+   "pnl": -42.92441256526649,
+   "fees": 22.488056839137425,
+   "costs": 1.0453158656992443,
+   "rebalances": 6,
+   "in_range_share": 0.8845845943571219,
+   "net_vs_hodl": 9.902269083728243,
+   "hodl_pnl": -52.826681648994736,
+   "divergence_ex_costs": -11.540471889709984,
+   "half_width": 0.026403097206286315,
+   "net_yield_apr_pct": 51.63389117267207,
+   "fee_apr_pct": 117.26058640689956,
+   "cost_apr_pct": 5.450642190614048,
+   "hodl_apr_pct": -275.45677745313475
+  },
+  "exit_k1": {
+   "pnl": -82.13269296424846,
+   "fees": 47.602219193405034,
+   "costs": 7.046880019123387,
+   "rebalances": 19,
+   "in_range_share": 0.9660646295030753,
+   "net_vs_hodl": -29.348387406509573,
+   "hodl_pnl": -52.78430555773889,
+   "divergence_ex_costs": -69.90372658079124,
+   "half_width": 0.013201548603143157,
+   "net_yield_apr_pct": -153.0327472045015,
+   "fee_apr_pct": 248.21460461510233,
+   "cost_apr_pct": 36.74489482538889,
+   "hodl_apr_pct": -275.23581370576267
+  },
+  "full": {
+   "pnl": -52.411358184120786,
+   "fees": 0.3524792460869682,
+   "costs": 0.0,
+   "rebalances": 0,
+   "in_range_share": 1.0,
+   "net_vs_hodl": 0.33029714120584686,
+   "hodl_pnl": -52.74165532532663,
+   "divergence_ex_costs": -0.022182104881153464,
+   "half_width": null,
+   "net_yield_apr_pct": 1.7222847106520258,
+   "fee_apr_pct": 1.8379499566404118,
+   "cost_apr_pct": 0.0,
+   "hodl_apr_pct": -275.0134204906073
+  }
+ },
+ "passive_10k": {
+  "daily_k0.25": {
+   "pnl": -568.0497439194769,
+   "fees": 240.11827507428123,
+   "costs": 17.072275477917415,
+   "rebalances": 6,
+   "in_range_share": 0.19431807087767256,
+   "net_vs_hodl": -40.526303552915124,
+   "hodl_pnl": -527.5234403665618,
+   "divergence_ex_costs": -263.5723031492787,
+   "half_width": 0.0033003871507857893,
+   "net_yield_apr_pct": -21.131830791393195,
+   "fee_apr_pct": 125.20605912566447,
+   "cost_apr_pct": 8.902080994195472,
+   "hodl_apr_pct": -275.06915516645785
+  },
+  "daily_k0.5": {
+   "pnl": -464.29552595229507,
+   "fees": 312.75082443028964,
+   "costs": 16.54903888926325,
+   "rebalances": 6,
+   "in_range_share": 0.4257932246412184,
+   "net_vs_hodl": 63.33462630539725,
+   "hodl_pnl": -527.6301522576923,
+   "divergence_ex_costs": -232.86715923562937,
+   "half_width": 0.006600774301571579,
+   "net_yield_apr_pct": 33.02488727041831,
+   "fee_apr_pct": 163.07920837389585,
+   "cost_apr_pct": 8.629247153308194,
+   "hodl_apr_pct": -275.1247984753487
+  },
+  "daily_k1": {
+   "pnl": -413.0611816419805,
+   "fees": 305.87699022538396,
+   "costs": 12.111321630965005,
+   "rebalances": 6,
+   "in_range_share": 0.6906765596016792,
+   "net_vs_hodl": 114.78187393540611,
+   "hodl_pnl": -527.8430555773866,
+   "divergence_ex_costs": -178.98379465901326,
+   "half_width": 0.013201548603143157,
+   "net_yield_apr_pct": 59.85127991638785,
+   "fee_apr_pct": 159.4949510256653,
+   "cost_apr_pct": 6.315266306770852,
+   "hodl_apr_pct": -275.23581370576153
+  },
+  "daily_k2": {
+   "pnl": -439.6668500282667,
+   "fees": 213.0498999237285,
+   "costs": 8.978380335899445,
+   "rebalances": 6,
+   "in_range_share": 0.8845845943571219,
+   "net_vs_hodl": 88.59996646167929,
+   "hodl_pnl": -528.266816489946,
+   "divergence_ex_costs": -115.4715531261492,
+   "half_width": 0.026403097206286315,
+   "net_yield_apr_pct": 46.19911847984573,
+   "fee_apr_pct": 111.0916624664042,
+   "cost_apr_pct": 4.681641240516037,
+   "hodl_apr_pct": -275.45677745313407
+  },
+  "exit_k1": {
+   "pnl": -918.5479580057017,
+   "fees": 427.61466411865615,
+   "costs": 122.3405862525863,
+   "rebalances": 19,
+   "in_range_share": 0.9660646295030753,
+   "net_vs_hodl": -390.7049024283151,
+   "hodl_pnl": -527.8430555773866,
+   "divergence_ex_costs": -695.9789802943858,
+   "half_width": 0.013201548603143157,
+   "net_yield_apr_pct": -203.7271886073373,
+   "fee_apr_pct": 222.9732280980233,
+   "cost_apr_pct": 63.7926566441941,
+   "hodl_apr_pct": -275.23581370576153
+  },
+  "full": {
+   "pnl": -524.1164115548781,
+   "fees": 3.521962747200184,
+   "costs": 0.0,
+   "rebalances": 0,
+   "in_range_share": 1.0,
+   "net_vs_hodl": 3.300141698387961,
+   "hodl_pnl": -527.4165532532661,
+   "divergence_ex_costs": -0.221821048811762,
+   "half_width": null,
+   "net_yield_apr_pct": 1.7208091990649605,
+   "fee_apr_pct": 1.8364744450538733,
+   "cost_apr_pct": 0.0,
+   "hodl_apr_pct": -275.01342049060725
+  }
+ },
+ "tight_band_fee_apr_pct": {
+  "pm0.01%": 37939.110116739226,
+  "pm0.05%": 7588.580217565462,
+  "pm0.2%": 1897.8541729169635
+ },
+ "daily": [
+  {
+   "day": "10-07",
+   "vol_usd": 1467382.7098113885,
+   "daily_k1_net_pct": 0.6877552448175152,
+   "daily_k1_fee_pct": 0.6884038215176862,
+   "hodl_pct": -2.0063137911746027
+  },
+  {
+   "day": "10-08",
+   "vol_usd": 1767370.1936432533,
+   "daily_k1_net_pct": 0.5829951469989851,
+   "daily_k1_fee_pct": 0.5833629069659558,
+   "hodl_pct": -1.3789642583126238
+  },
+  {
+   "day": "10-09",
+   "vol_usd": 634919.7256683812,
+   "daily_k1_net_pct": 0.1287517100247669,
+   "daily_k1_fee_pct": 0.25829961906700744,
+   "hodl_pct": 0.1407151763406887
+  },
+  {
+   "day": "10-10",
+   "vol_usd": 416351.9787151773,
+   "daily_k1_net_pct": 0.13029227289471237,
+   "daily_k1_fee_pct": 0.13042962424380206,
+   "hodl_pct": 0.14247934461541262
+  },
+  {
+   "day": "10-11",
+   "vol_usd": 2374646.816743234,
+   "daily_k1_net_pct": -0.7819956549168637,
+   "daily_k1_fee_pct": 0.4186865762472601,
+   "hodl_pct": 0.03232616933835288
+  },
+  {
+   "day": "10-12",
+   "vol_usd": 2484337.3565218584,
+   "daily_k1_net_pct": 0.6044865982022202,
+   "daily_k1_fee_pct": 0.704989420478592,
+   "hodl_pct": -1.1656161600357222
+  }
+ ],
+ "sign_convention": {
+  "pool_perspective": true,
+  "sign_agreement": 1.0
+ },
+ "candidate": {
+  "net": "robinhood",
+  "dex": "uniswap-v3-robinhood",
+  "kind": [
+   "v3"
+  ],
+  "pool": "0x62ab521f71431f78ac374cdbadc6cda3c8916b6c",
+  "name": "NVDA / WETH 0.05%",
+  "class": "stock",
+  "tvl": 916447.4525,
+  "vol24": 2273126.850199,
+  "age_d": 81.89917165399426,
+  "adv_apr": 0.4526671431402309,
+  "tx24": 8205,
+  "base": "NVDA",
+  "base_addr": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+  "quote": "WETH",
+  "quote_addr": "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+ }
+}

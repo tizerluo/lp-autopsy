@@ -1,0 +1,71 @@
+# Slots and pools (architecture spec §3). Owner overrides = edit this file only (v3-family pools on bsc/robinhood).
+# active/backups format: <chain>:<pool address>. dex is resolved from the chain's factory (see chains.yaml).
+slots:
+  main:
+    cap_share: 0.60
+    class: stock
+    active: bsc:0x8768c8969e177575e37435b8295afa2dfb231c86  # FXIon/USDT 0.25% PancakeSwap v3
+    backups:
+      - bsc:0x02eda8dbc97a0c9adfbbfab589430d76a7c7f5b6  # FXIon/WBNB 0.25%
+      - bsc:0x47bc06722295ac316a569eef87ac32faa455f441  # QQQB/WBNB 0.05% — LAST resort: beacon upgradable by an EOA (contract-review §2); owner consent before activation
+  satellite:
+    cap_share: 0.333  # [OQ-3]
+    class: meme
+    active: robinhood:0xa70fc67c9f69da90b63a0e4c05d229954574e313  # CASHCAT/WETH 1% Uniswap v3 [OQ-8: may start on WALLET]
+    backups:
+      - robinhood:0x9501a20bedb8bea0798fe5d4c411f5e270965d49  # WALLET/WETH 1%
+      - robinhood:0xd42a491087a15e5afd51feb3606066cc152d2b09  # CASHCAT/WETH 0.3%
+  stock:
+    cap_share: 0.40
+    class: stock
+    active: robinhood:0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e  # SPCX/WETH 0.05% Uniswap v3 (paper-only in dust stage [OQ-4])
+    backups:
+      - robinhood:0x34d0dc122cf9a8eb296fc5e0d3a233625d7d19b7  # GOOGL/USDG 0.05%
+      - robinhood:0x62ab521f71431f78ac374cdbadc6cda3c8916b6c  # NVDA/WETH 0.05%
+# Paper notional per slot (USD) and the dust allocation used for the dust-scale ledger [OQ-4].
+paper_notional_usd: 1000
+dust_allocation_usd: {main: 100, satellite: 50, stock: 0}
+# Live dust (example reference allocation): MAIN-ONLY $90 on BSC; satellite stays paper until
+# the daily cf pipeline shows the pre-registered flip conditions . When it goes
+# live its cap is satellite <= 0.333 x (main + satellite) -> <= $44.9 next to main $90 ($46.6 was 33.3% of a $140 total).
+# Read by the live path only; the paper dust-scale ledger above is unchanged so paper history is not rewritten.
+live_allocation_usd: {main: 90, satellite: 0, stock: 0}
+live_satellite_max_usd: 44.9
+# Pools that may be paper-tracked but never activated without explicit owner consent (contract-review §3 class C).
+owner_consent_required:
+  - bsc:0x47bc06722295ac316a569eef87ac32faa455f441  # QQQB/WBNB: beacon upgradeable by a single EOA
+owner_consented: []
+# Rotation universe (addendum v2): GeckoTerminal scan every 4 h -> automatic entry gate -> shadow-tracked satellite member.
+universe:
+  enabled: true
+  slot: satellite
+  source: onchain  # C53: shadow on-chain scanner first (design §5 met 10-19); GT/DS only as fallback
+  chains: [robinhood, bsc]
+  scan_every_s: 14400
+  gt_pages: 2
+  min_tvl_usd: 100000
+  min_vol24_usd: 50000
+  min_tx24: 200
+  min_age_d: 1
+  min_adv_apr: 1.0  # advertised fee APR (fee x vol24 / TVL) floor: 100 %; C6 (AGT 16 %, AKE 12 % filled places)
+  top_n: 6  # candidates gated per scan
+  max_dynamic: 12  # dynamically added pools tracked at most
+  reject_ttl_s: 86400  # a rejected pool is re-gated after a day
+  retire: {keep_room: 2, min_age_h: 48, window_h: 24}  # C6: retire worst stale non-active dynamic pools so
+# new pools always fit (journaled, replayed)
+# Probe sizes are DERIVED (M4a C35, derived from slot capital), never fixed: probe = multiple x the slot's deployable capital,
+# read from this file (entry_gate.slot_capital_usd): satellite = live_satellite_max_usd, other slots =
+# live_allocation_usd[slot]. Changing that capital rescales both probes and the shadow scanner's eff_apr probe.
+# exit_probe_multiple 4: v3 impact at k x size equals impact at 1/k of the depth (dsqrtP = amount / L), so the 2x
+# covers depth halving before the liquidity_drop kill (share 0.5) can fire, and the other 2x depth still falling
+# during its 900 s hold + the exit itself: a full-capital exit stays <= max_exit_bps down to 25 % of today's depth.
+# eff_probe_multiple 1: eff_apr is a yield estimate for OUR position, so it is measured at our real size (a bigger
+# probe dilutes itself and understates the yield; a smaller one overstates it).
+# Effective now: satellite capital $44.9 -> exit probe $179.6, eff probe $44.9 (were fixed $350 / $1000);
+# main $90 -> $360 / $90 if main-slot candidates are ever gated.
+  entry: {max_sell_tax: 0.01, max_exit_bps: 100, exit_probe_multiple: 4.0, min_quote_tvl_usd: 25000,
+          max_top1: 0.20, max_top10: 0.60, min_code_bytes: 400,
+# M4a C8/C16: effective fee APR of an eff-probe +-5 % position (our share of active liquidity x fee x vol24);
+# rejects market-maker-stacked pools (quq 1 %/yr vs 444 % advertised; members 900-2600 %/yr, upper bound)
+          min_eff_apr: 1.0, eff_probe_multiple: 1.0, eff_half_width: 0.05,
+          eff_apr_method_since: null}  # UTC activation for capped_legacy_sampled_k5_v1; null preserves legacy cands

@@ -1,0 +1,59 @@
+# Clean starter LP strategy configuration (all modern rules active from epoch).
+primary: {sigma_lag_h: 48, k: 1.0, lazy_frac: 0.5, check_utc: "00:00", sigma_cap: 0.25, min_hourly_samples: 24}
+
+# Shadow paper arms for A/B range-width comparison.
+shadow:
+  k0.5:   {k: 0.5}
+  k2:     {k: 2.0}
+  strict: {lazy_frac: null}
+  k6:  {k: 6.0, lazy_frac: 1.0, remint: {oor_wait_s: 86400, in_range_lazy_frac: null, payback_max_h: null}, enabled_at: "1970-01-01T00:00:00Z"}
+  k10: {k: 10.0, lazy_frac: 1.0, remint: {oor_wait_s: 86400, in_range_lazy_frac: null, payback_max_h: null}, enabled_at: "1970-01-01T00:00:00Z"}
+
+slot_primary:
+  satellite: {lazy_frac: 1.0, since: "1970-01-01T00:00:00Z"}
+
+swap_slippage_cap_bps: 50
+gas_usd_per_rebalance: 0.10
+gas_since: "1970-01-01T00:00:00Z"
+gas_usd_per_rebalance_by_chain: {bsc: 0.05}
+gas_used: {decrease_collect: 250000, swap: 180000, mint: 450000}
+
+accounting:
+  flash_fees_since: "1970-01-01T00:00:00Z"
+
+management:
+  since: "1970-01-01T00:00:00Z"
+  remint_fallback_since: "1970-01-01T00:00:00Z"
+  check_every_s: 300
+  remint:
+    oor_wait_s: 1800
+    in_range_lazy_frac: null
+    payback_max_h: 6
+    payback_window_h: 24
+    payback_min_in_range_s: 3600
+    payback_lookback_max_h: 720
+  usd_stop: {enabled: true, x: 0.10, z: 0.20, a: 0.10, confirm_checks: 2}
+  slot_ledger_line: {enabled: true, y: 0.20}
+  exit_asset: {main: quote}
+  slots:
+    main:
+      enabled: true
+      since: "1970-01-01T00:00:00Z"
+      remint: {oor_wait_s: 7200, in_range_lazy_frac: null, payback_max_h: 24, payback_window_h: 24}
+    stock: {enabled: false}
+
+rotation:
+  satellite:
+    enabled: true
+    every_s: 3600
+    window_h: 12
+    hold_h: 24
+    cost_mult: 2.0
+    min_dwell_h: 6
+    decay_frac: 0.3333
+    decay_cost_mult: 1.0
+    cost_scale: dust
+    noback_h: 48
+    noback_since: "1970-01-01T00:00:00Z"
+    score: fee_minus_div_loss
+    score_since: "1970-01-01T00:00:00Z"

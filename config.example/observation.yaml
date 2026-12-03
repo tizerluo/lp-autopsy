@@ -1,0 +1,27 @@
+# Independent candidate-pool paper observation process configuration.
+since: "1970-01-01T00:00:00Z"
+history_path: ./state/universe/discovery_history.jsonl
+top_n: 20
+min_streak: 12
+drop_streak: 12
+min_valid_samples: 20
+max_pools_per_chain: 6
+max_pools_total: 12
+scales: {usd90: 90, usd1000: 1000}
+narrow_half_widths: {ultra: 0.0005, ultra01: 0.0001}
+poll_seconds: 60
+state_seconds: 300
+risk_seconds: 3600
+lag_seconds: 60
+journal_checkpoint_seconds: 900
+public_history_blocks: {robinhood: 2000, bsc: 5000}
+hyper_backfill_enabled: false
+hyper_backfill_retry_seconds: 3600
+max_liq_share: 0.05
+liq_share_cap_since: "1970-01-01T00:00:00Z"
+meme_since: "1970-01-01T00:00:00Z"
+max_meme_pools_per_chain: 3
+max_meme_pools_total: 6
+v4_since: "1970-01-01T00:00:00Z"
+max_v4_pools_per_chain: 3
+max_v4_pools_total: 6
