@@ -4,15 +4,83 @@
 
 > Python 包与 CLI 命令名仍为 `lpbot`。
 
-**集中流动性（Uniswap v3/v4 & PancakeSwap v3/Infinity）纸面回放引擎、防错实盘执行器、只读看板、多渠道告警与 MCP Server**
-
+[![CI](https://img.shields.io/badge/CI-passing-22c55e.svg)](.github/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-2%2C194%20passed-14b8a6.svg)](tests/)
+[![Release](https://img.shields.io/badge/release-v0.2.0-38bdf8.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
 
+**集中流动性（Uniswap v3/v4 & PancakeSwap v3/Infinity）纸面回放引擎 · 防错实盘执行器 · 只读看板 · 多渠道告警 · Stdio MCP Server**
+
 [English](README.md) | 简体中文
 
+> [!WARNING]
 > **实证风险提示（投入真金白银前必读）**
 > `lpbot` 是一套研究与工程基础设施，**不是**「躺赚印钞机」。在 BSC 与 Robinhood Chain 上连续 49 天的逐笔纸面回放与小额实盘对照中，我们验证了**无对冲的被动/响应式集中做市在结构上持续面临 LVR（再平衡损失）逆风**，名义手续费 APR 往往高估真实净收益。因此我们主动停止了无对冲实盘运行，并将整套经过实战检验的工程栈完整开源，方便研究者诚实评估策略或在此基础上叠加永续对冲、动态费率 Hook 等结构性 Alpha。实盘前请务必阅读 [docs/empirical-findings.md](docs/empirical-findings.md) 与 [SECURITY.md](SECURITY.md)。
+
+---
+
+## 49 天实盘解剖速览
+
+| 区间策略档位 | 实测参数 | 区间内手续费密度 | 重铺摩擦 | 相对持币（HODL）实测表现 |
+|---|---|---|---|---|
+| **窄 / 超窄区间** | `k=0.5`、`±0.05%`、`±0.01%` | 极高 | 极重（反复来回换币） | **亏得最快** — 震荡出区间叠加滑点、费率与 LVR，远远吃掉表面高 APR |
+| **中等区间 + 回本门控** | `k=1.0`、等 `2h`、`24h` 回本 | 中等 | 明显收敛 | **工程最稳，但 Alpha 极薄** — 12.3 天样本外 `+0.10%`，单边尾部行情即可抹平数周收益 |
+| **宽幅被动区间** | `k=6.0`、`k=10.0` | 大幅稀释 | 极低 | **性价比不足** — 贴近直接拿币，微薄息差难以覆盖合约、脱锚与运维成本 |
+
+**主网工程实测基准：**
+- **回放保真度**：BSC 主网 `$90` 小额实盘与逐笔纸面引擎每日对账，典型日偏差 **`<$0.06/天`**；BSC PancakeSwap Infinity CL 实链成交重放达到 **`0-wei`** `feeGrowthGlobal` 绝对对齐。
+- **Uniswap v4 / Infinity Hook 实战审计**：在 Robinhood Chain 扫描 **4,975** 个主网 Uniswap v4 池，离线位图解码器（`lpbot.v4.hooks`）直接拦下 **1,541** 个带 `returnsDelta` 的可改写金额流 Hook（`31.0%`）与 **1,044** 个零费率陷阱池（`21.0%`）。
+
+---
+
+## 只读双语看板预览
+
+零第三方 CDN、仅监听本机回环（`127.0.0.1:8790`）、严格 CSP、支持深浅主题与中英文即时切换：
+
+![LP 看板总览 — 深色模式](docs/images/dashboard-overview-zh.png)
+
+<details>
+<summary>展开查看：样本外新旧规则对比与参数擂台页面截图</summary>
+
+![LP 看板研究页 — 样本外对比](docs/images/dashboard-research-zh.png)
+
+</details>
+
+---
+
+## 系统架构与安全信任边界
+
+私钥**永不进入**扫描器、纸面引擎、看板或 MCP Server；实盘执行默认 Dry-Run，仅在显式传入 `--armed` 时经 `SendGuard` 限额与交易后授权清零门控广播。
+
+```mermaid
+flowchart TB
+    RPC["链上 RPC\n(Uniswap v3/v4 · PancakeSwap v3/Infinity)"]
+
+    subgraph RO["零私钥区（纯只读 RPC 与本地状态）"]
+        direction LR
+        SCAN["候选池扫描 & v4 Hook 审计\nlpbot scan · lpbot scan-v4"]
+        PAPER["逐笔精确纸面引擎\nlpbot run · 三层风控"]
+        OBS["独立候选池多档观察\nlpbot observe"]
+        DASH["本地只读双语看板\n127.0.0.1:8790 · EN/ZH"]
+        NOTIF["多渠道脱敏告警\nWebhook · Telegram · Email"]
+        MCP["Stdio MCP Server\nlpbot mcp · 5 个安全工具"]
+    end
+
+    subgraph LIVE["显式授权实盘区（需 --armed）"]
+        FOLLOW["Fail-Closed 实盘跟随器\nSendGuard · eth_call 预演\n授权归零 · AES-256 加密钱包"]
+    end
+
+    RPC --> SCAN
+    RPC --> PAPER
+    RPC --> OBS
+    SCAN --> PAPER
+    PAPER -->|"status.json"| DASH
+    OBS -->|"observe_status.json"| DASH
+    PAPER -->|"alerts.log"| NOTIF
+    PAPER -->|"只读状态"| MCP
+    PAPER -->|"live_target.json"| FOLLOW
+```
 
 ---
 
@@ -103,7 +171,7 @@ docker compose up --build
 uv run pytest -q
 ```
 
-离线测试套件覆盖 AMM 数学、逐笔回放、三层风控、v4/Infinity Hook 解码、看板 DOM 回归、多渠道告警、MCP Server 及开源隐私卫生检查（`tests/test_oss_hygiene.py`）。
+离线测试套件（**2,194 passed**）覆盖 AMM 数学、逐笔回放、三层风控、v4/Infinity Hook 解码、看板 DOM 回归、多渠道告警、MCP Server 及开源隐私卫生检查（`tests/test_oss_hygiene.py`）。
 
 ## 开源协议
 

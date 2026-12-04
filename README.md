@@ -4,50 +4,82 @@
 
 > Python package and CLI command remain `lpbot`.
 
-**Concentrated-Liquidity (Uniswap v3/v4 & PancakeSwap v3/Infinity) Paper Engine, Fail-Closed Live Executor, Read-Only Dashboard, Alert Notifier & MCP Server**
-
+[![CI](https://img.shields.io/badge/CI-passing-22c55e.svg)](.github/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-2%2C194%20passed-14b8a6.svg)](tests/)
+[![Release](https://img.shields.io/badge/release-v0.2.0-38bdf8.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776ab.svg)](pyproject.toml)
 
+**Concentrated-Liquidity (Uniswap v3/v4 & PancakeSwap v3/Infinity) Paper Engine · Fail-Closed Live Executor · Read-Only Dashboard · Alert Notifier · Stdio MCP Server**
+
 English | [简体中文](README.zh-CN.md)
 
+> [!WARNING]
 > **Empirical Disclaimer — Read Before Deploying Capital**
-> `lpbot` is research and execution infrastructure, **not** a money-printing bot. Across 49 days of continuous tick-level paper replay and dust-scale live execution on BSC and Robinhood Chain, we found that **unhedged reactive concentrated LP faces structural Loss-Versus-Rebalancing (LVR) headwinds** that frequently offset headline fee APR. We stopped live unhedged trading and open-sourced the full battle-tested stack so builders can evaluate LP strategies honestly or layer hedging / dynamic-fee hooks on top. Read [docs/empirical-findings.md](docs/empirical-findings.md) and [SECURITY.md](SECURITY.md) before using live mode.
+> `lpbot` is research and execution infrastructure, **not** a money-printing bot. Across 49 days of continuous tick-level paper replay and dust-scale live execution on BSC and Robinhood Chain, **unhedged reactive concentrated LP faced structural Loss-Versus-Rebalancing (LVR) headwinds** that consistently offset headline fee APR. We shut down live unhedged trading and open-sourced the battle-tested stack so builders can evaluate LP strategies honestly or layer delta hedging / dynamic-fee hooks on top. Read [docs/empirical-findings.md](docs/empirical-findings.md) and [SECURITY.md](SECURITY.md) before using live mode.
 
 ---
 
-## Architecture Overview
+## 49-Day Empirical Autopsy at a Glance
 
-```
-                     ┌──────────────────────────────────────┐
-                     │   On-Chain RPCs (v3 / v4 / Infinity) │
-                     └──────────────────┬───────────────────┘
-                                        │ (read-only snapshots + event logs)
-          ┌─────────────────────────────┼─────────────────────────────┐
-          ▼                             ▼                             ▼
-┌───────────────────┐       ┌───────────────────────┐     ┌──────────────────────┐
-│  Universe Scanner │       │  Paper Engine (ops)   │     │  Observation Runner  │
-│  `lpbot scan`     │──────▶│  Exact tick-level     │     │  `lpbot observe`     │
-│  `lpbot scan-v4`  │       │  Swap/Mint/Burn/Flash │     │  Multi-arm A/B watch │
-│  v4 Hook Auditor  │       │  replay + Risk Layers │     │  (v3 + v4/Infinity)  │
-└───────────────────┘       └───────────┬───────────┘     └───────────┬──────────┘
-                                        │ live_target.json            │ status.json
-                    ┌───────────────────┼───────────────────┐         │
-                    ▼                   ▼                   ▼         ▼
-       ┌─────────────────────┐ ┌──────────────────┐ ┌─────────────────────────┐
-       │ Live Follower       │ │ Alert Notifier   │ │ Read-Only Dashboard     │
-       │ `lpbot live follow` │ │ `lpbot notify`   │ │ `lpbot dashboard`       │
-       │ Fail-closed guard,  │ │ Webhook/Telegram │ │ 127.0.0.1:8790, zero    │
-       │ preflight sim,      │ │ /CF Email Worker │ │ deps, EN/ZH bilingual   │
-       │ allowance zeroing   │ └──────────────────┘ └─────────────────────────┘
-       └─────────────────────┘
-                                        │
-                                        ▼
-                       ┌────────────────────────────────┐
-                       │ AI Agent Interface (`lpbot mcp`)│
-                       │ Pure-stdlib JSON-RPC 2.0 stdio  │
-                       │ + skills/lpbot/SKILL.md         │
-                       └────────────────────────────────┘
+| Range Regime | Parameters Tested | Fee Density | Rebalance Churn | Observed Outcome vs. HODL |
+|---|---|---|---|---|
+| **Tight / Ultra-Narrow** | `k=0.5`, `±0.05%`, `±0.01%` | Very high in-range | Severe whipsaw swaps | **Bled fastest** — repeated out-of-range resets + slippage + LVR outpaced gross fees |
+| **Medium + Payback Gate** | `k=1.0`, wait `2h`, `24h` payback | Moderate | Controlled | **Best engineering, thin alpha** — cut churn cleanly (`+0.10%` in 12.3d OOS), erased by directional tails |
+| **Wide Passive** | `k=6.0`, `k=10.0` | Diluted | Minimal | **Low risk-adjusted ROI** — tracked HODL closely; modest spread did not justify smart-contract & ops risk |
+
+**Mainnet Engineering Benchmarks Verified:**
+- **Simulation Fidelity**: Dust-scale BSC mainnet follower (`$90` live budget) reconciled daily against tick-exact paper replay within **`<$0.06/day`** typical drift; BSC PancakeSwap Infinity CL achieved **`0-wei`** `feeGrowthGlobal` replay parity.
+- **Uniswap v4 / Infinity Hook Reality Check**: Scanning **4,975** live Uniswap v4 pools on Robinhood Chain automatically filtered **1,541** `returnsDelta` hooks (`31.0%`) and **1,044** zero-fee pools (`21.0%`) via offline permission-bitmap decoding (`lpbot.v4.hooks`).
+
+---
+
+## Read-Only Bilingual Dashboard Preview
+
+Zero third-party frontend CDN dependencies, loopback-only (`127.0.0.1:8790`), strict CSP, light/dark themes, and instant EN/ZH switching:
+
+![LP Dashboard Overview — Dark Mode](docs/images/dashboard-overview-en.png)
+
+<details>
+<summary>View Out-of-Sample Research &amp; Parameter Tournament Screenshot</summary>
+
+![LP Dashboard Research — Out-of-Sample Comparison](docs/images/dashboard-research-en.png)
+
+</details>
+
+---
+
+## Architecture & Trust Boundaries
+
+Private keys **never** enter the scanner, paper engine, dashboard, or MCP server. Live execution is strictly opt-in (`--armed`) behind `SendGuard` caps and post-trade ERC-20 allowance zeroing.
+
+```mermaid
+flowchart TB
+    RPC["On-Chain RPCs\n(Uniswap v3/v4 · PancakeSwap v3/Infinity)"]
+
+    subgraph RO["Zero-Key Zone (Read-Only RPC & Local State)"]
+        direction LR
+        SCAN["Universe Scanner & v4 Auditor\nlpbot scan · lpbot scan-v4"]
+        PAPER["Tick-Exact Paper Engine\nlpbot run · 3-Layer Risk"]
+        OBS["Candidate A/B Watch\nlpbot observe"]
+        DASH["Read-Only Dashboard\n127.0.0.1:8790 · EN/ZH"]
+        NOTIF["Structured Notifier\nWebhook · Telegram · Email"]
+        MCP["Stdio MCP Server\nlpbot mcp · 5 Safe Tools"]
+    end
+
+    subgraph LIVE["Opt-In Live Zone (--armed Required)"]
+        FOLLOW["Fail-Closed Live Follower\nSendGuard · eth_call Preflight\nAllowance -> 0 · AES-256 Keystore"]
+    end
+
+    RPC --> SCAN
+    RPC --> PAPER
+    RPC --> OBS
+    SCAN --> PAPER
+    PAPER -->|"status.json"| DASH
+    OBS -->|"observe_status.json"| DASH
+    PAPER -->|"alerts.log"| NOTIF
+    PAPER -->|"read-only state"| MCP
+    PAPER -->|"live_target.json"| FOLLOW
 ```
 
 ## Key Capabilities
@@ -155,7 +187,7 @@ You can also install `skills/lpbot/SKILL.md` into your agent's skill directory f
 ## Development & Testing
 
 ```bash
-# Run the full offline test suite (1,500+ unit, replay, dashboard DOM, notifier, MCP & OSS hygiene tests)
+# Run the full offline test suite (2,194 unit, replay, dashboard DOM, notifier, MCP & OSS hygiene tests)
 uv run pytest -q
 ```
 
