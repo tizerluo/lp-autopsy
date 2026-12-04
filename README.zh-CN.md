@@ -12,7 +12,7 @@
 
 **集中流动性（Uniswap v3/v4 & PancakeSwap v3/Infinity）纸面回放引擎 · 防错实盘执行器 · 只读看板 · 多渠道告警 · Stdio MCP Server**
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 · [49 天实盘复盘长文（中文）](https://x.com/0xAlphana/status/2128794096907211221) · [49-Day Autopsy on X (EN)](https://x.com/0xAlphana/status/2128844995243413582)
 
 > [!WARNING]
 > **实证风险提示（投入真金白银前必读）**

@@ -12,7 +12,7 @@
 
 **Concentrated-Liquidity (Uniswap v3/v4 & PancakeSwap v3/Infinity) Paper Engine · Fail-Closed Live Executor · Read-Only Dashboard · Alert Notifier · Stdio MCP Server**
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) · [49-Day Autopsy on X (EN)](https://x.com/0xAlphana/status/2128844995243413582) · [中文长文复盘](https://x.com/0xAlphana/status/2128794096907211221)
 
 > [!WARNING]
 > **Empirical Disclaimer — Read Before Deploying Capital**
